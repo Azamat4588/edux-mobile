@@ -20,7 +20,7 @@ android {
         minSdk = 24
         targetSdk = 34
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-        versionName = "1.1.0"
+        versionName = "1.2.0"
         // SIP (Linphone) mahalliy kutubxonalari — faqat zamonaviy telefonlar (APK hajmi).
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")

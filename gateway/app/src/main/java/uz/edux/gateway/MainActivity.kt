@@ -265,8 +265,8 @@ class MainActivity : ComponentActivity() {
         root.addView(text(Texts.format(this, "paired_as", pairing.organizationName, pairing.userName), 15f, muted))
         val updates = mutableListOf<() -> Unit>()
 
-        // Operator holati (call markaz).
-        if (pairing.calls) {
+        // Operator holati (call markaz). Platforma telefonida operator holati yo'q.
+        if (pairing.calls && !pairing.platform) {
             val box = card()
             box.addView(text(t("operator"), 15f, bold = true))
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -346,8 +346,9 @@ class MainActivity : ComponentActivity() {
             val line2 = text("", 13f, muted)
             val line3 = text("", 13f, danger)
             box.addView(line1); box.addView(line2); box.addView(line3)
+            if (pairing.platform) box.addView(text(t("platform_calls_hint"), 13f, muted))
             if (Store.callsOn(this)) {
-                box.addView(toggle(t("sip"), Store.sipOn(this)) { on -> Store.setSip(this, on); applied(true); render() })
+                if (!pairing.platform) box.addView(toggle(t("sip"), Store.sipOn(this)) { on -> Store.setSip(this, on); applied(true); render() })
                 val sip = text("", 13f, muted)
                 box.addView(sip)
                 updates += {
@@ -467,7 +468,7 @@ class MainActivity : ComponentActivity() {
                     try {
                         val body = JSONObject().put("device_id", deviceId)
                         if (pairing.sms) Api.call(pairing, deviceId, "POST", "${pairing.smsPrefix}/unregister", body)
-                        if (pairing.calls) Api.call(pairing, deviceId, "POST", "crm/callcenter/phone/unregister", body)
+                        if (pairing.calls) Api.call(pairing, deviceId, "POST", "${pairing.callPrefix}/phone/unregister", body)
                         Api.call(pairing, deviceId, "POST", "gateway/unpair", JSONObject())
                     } catch (_: Exception) {}
                 }.start()

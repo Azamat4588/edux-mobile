@@ -24,7 +24,9 @@ object CallCenter {
 
     fun call(context: Context, method: String, path: String, body: JSONObject? = null): Api.Response? {
         val pairing = pairing(context) ?: return null
-        return try { Api.call(pairing, Store.deviceId(context), method, path, body) } catch (_: Exception) { null }
+        // 1.2: platforma telefoni — xuddi shu so'rovlar platform/callcenter/* da (arizalar va tashkilotlar bilan qo'ng'iroqlar).
+        val target = if (pairing.platform && path.startsWith("crm/callcenter/")) pairing.callPrefix + path.removePrefix("crm/callcenter") else path
+        return try { Api.call(pairing, Store.deviceId(context), method, target, body) } catch (_: Exception) { null }
     }
 
     /** Operator holati: available | break | offline. */
@@ -45,6 +47,8 @@ object CallCenter {
     /** Karta uchun qisqa matn: «Qodirov Sanjar · o'quvchi · M-11» yoki «Lid: Aziza (yangi)». */
     fun summary(context: Context, card: JSONObject?): String? {
         if (card == null) return null
+        // Platforma: server o'zi yozadi («Ariza: Aziza · Bilim markazi · Yangi», «Tashkilot: ...»).
+        if (card.has("summary")) return card.optString("summary").takeIf { it.isNotEmpty() && it != "null" } ?: Texts.get(context, "card_unknown")
         val students = card.optJSONArray("students") ?: JSONArray()
         if (students.length() > 0) {
             val s = students.getJSONObject(0)

@@ -18,7 +18,7 @@ import java.net.URLEncoder
 
 /**
  * Qo'ng'iroqlar («Telefon orqali» call markaz): telefon holati (jiringlash → ko'tarildi → tugadi), tugagach qo'ng'iroqlar
- * jurnalidan raqam, davomiylik va natija serverga (POST crm/callcenter/phone/events; internet bo'lmasa navbatda);
+ * jurnalidan raqam, davomiylik va natija serverga (POST crm|platform/callcenter/phone/events; internet bo'lmasa navbatda);
  * vebdan «Qo'ng'iroq» bosilsa raqamni teradi (GET phone/next).
  */
 class CallEngine(private val context: Context, private val wake: () -> Unit) {
@@ -157,14 +157,14 @@ class CallEngine(private val context: Context, private val wake: () -> Unit) {
                 .put("call_log", Device.granted(context, Manifest.permission.READ_CALL_LOG))
                 .put("phone_state", Device.granted(context, Manifest.permission.READ_PHONE_STATE))
                 .put("call_phone", Device.granted(context, Manifest.permission.CALL_PHONE))
-            val reg = Api.call(pairing, deviceId, "POST", "crm/callcenter/phone/register",
+            val reg = Api.call(pairing, deviceId, "POST", pairing.callPrefix + "/phone/register",
                 JSONObject().put("device_id", deviceId).put("name", Device.name()).put("device_model", Device.model()).put("permissions", permissions))
             if (reg.revoked) return revoked(reg)
             if (!reg.ok) return failed(reg.message())
             registered = true
         }
         flush(pairing, deviceId)?.let { return it }
-        val next = Api.call(pairing, deviceId, "GET", "crm/callcenter/phone/next?device_id=" + URLEncoder.encode(deviceId, "UTF-8") + permissionsQuery())
+        val next = Api.call(pairing, deviceId, "GET", pairing.callPrefix + "/phone/next?device_id=" + URLEncoder.encode(deviceId, "UTF-8") + permissionsQuery())
         if (next.revoked || next.code == 404) {
             // 404: yozuv o'chirilgan bo'lsa — qayta ro'yxatdan o'tamiz; yangi ro'yxatdan keyin ham 404 — rahbar o'chirgan.
             if (next.code == 404 && !fresh) {
@@ -196,7 +196,7 @@ class CallEngine(private val context: Context, private val wake: () -> Unit) {
             if (events.length() == 0) return null
             val batch = JSONArray()
             for (i in 0 until minOf(50, events.length())) batch.put(events.get(i))
-            val response = Api.call(pairing, deviceId, "POST", "crm/callcenter/phone/events", JSONObject().put("device_id", deviceId).put("events", batch))
+            val response = Api.call(pairing, deviceId, "POST", pairing.callPrefix + "/phone/events", JSONObject().put("device_id", deviceId).put("events", batch))
             if (response.revoked) return revoked(response)
             if (response.code == 404) {
                 registered = false
@@ -230,6 +230,12 @@ class CallEngine(private val context: Context, private val wake: () -> Unit) {
 
     private fun revoked(response: Api.Response): Long {
         registered = false
+        // 1.2: 403 — ruxsat yo'q (masalan, tarifda call markaz yoqilmagan): qo'ng'iroqlar o'chirilmaydi, 10 daqiqada qayta
+        // tekshiriladi — rahbar yoqqach o'zi ishlab ketadi. 401 — telefon uzilgan (token bekor), shunda to'xtaydi.
+        if (response.code == 403) {
+            Store.updateStatus(context, "calls") { it.put("last_error", response.message()).put("last_poll", System.currentTimeMillis()) }
+            return 600000
+        }
         Store.updateStatus(context, "calls") { it.put("last_error", response.message()).put("stopped", response.code) }
         Store.setCalls(context, false)
         return -1

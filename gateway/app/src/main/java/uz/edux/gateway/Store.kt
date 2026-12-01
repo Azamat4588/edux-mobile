@@ -37,6 +37,11 @@ object Store {
     ) {
         /** SMS navbati yo'li: tashkilot yoki platforma. */
         val smsPrefix: String get() = if (scope == "platform") "platform/sms/gateway" else "crm/sms/gateway"
+
+        /** 1.2: qo'ng'iroqlar yo'li — tashkilot call markazi yoki platforma qo'ng'iroqlari (platforma egasining telefoni). */
+        val callPrefix: String get() = if (scope == "platform") "platform/callcenter" else "crm/callcenter"
+
+        val platform: Boolean get() = scope == "platform"
     }
 
     fun pairing(context: Context): Pairing? {
@@ -106,7 +111,7 @@ object Store {
 
     fun setSenders(context: Context, value: String) = prefs(context).edit().putString("bank_senders", value).commit()
 
-    fun sipOn(context: Context): Boolean = callsOn(context) && prefs(context).getBoolean("sip_on", false)
+    fun sipOn(context: Context): Boolean = callsOn(context) && pairing(context)?.platform != true && prefs(context).getBoolean("sip_on", false)
 
     fun setSip(context: Context, on: Boolean) = prefs(context).edit().putBoolean("sip_on", on).commit()
 
