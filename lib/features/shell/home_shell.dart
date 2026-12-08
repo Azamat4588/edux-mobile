@@ -265,11 +265,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         return StaffHomePage(onOpen: _open);
       // 3.7: iPad — ro'yxat va tafsilot ikki ustunda (lib/core/adaptive.dart MasterDetail); telefonda o'zgarishsiz.
       case 'students':
-        return MasterDetail(master: const StudentsPage(), hint: tr("O'quvchini tanlang — kartasi shu yerda ochiladi."));
+        return MasterDetail(master: const StudentsPage(), hint: tr("O'quvchini tanlang, kartasi shu yerda ochiladi."));
       case 'crm.leads':
         return const LeadsPage();
       case 'attendance':
-        return MasterDetail(master: const AttendancePage(), hint: tr('Guruhni tanlang — davomat varaqasi shu yerda ochiladi.'));
+        return MasterDetail(master: const AttendancePage(), hint: tr('Guruhni tanlang, davomat varaqasi shu yerda ochiladi.'));
       case 'access.checkin':
         return const CheckinPage();
       case 'access.kiosk':
@@ -287,11 +287,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       case 'topics':
         return const TopicTestsPage();
       case 'crm.payments':
-        return MasterDetail(master: const FinancePage(), hint: tr("To'lov yoki qarzdorni tanlang — o'quvchi kartasi shu yerda ochiladi."));
+        return MasterDetail(master: const FinancePage(), hint: tr("To'lov yoki qarzdorni tanlang, o'quvchi kartasi shu yerda ochiladi."));
       case 'crm.debtors':
-        return MasterDetail(master: const FinancePage(initialTab: 1), hint: tr("To'lov yoki qarzdorni tanlang — o'quvchi kartasi shu yerda ochiladi."));
+        return MasterDetail(master: const FinancePage(initialTab: 1), hint: tr("To'lov yoki qarzdorni tanlang, o'quvchi kartasi shu yerda ochiladi."));
       case 'feedback':
-        return MasterDetail(master: const FeedbackAdminPage(), hint: tr('Fikrni tanlang — tafsilot va javob shu yerda.'));
+        return MasterDetail(master: const FeedbackAdminPage(), hint: tr('Fikrni tanlang: tafsilot va javob shu yerda.'));
       case 'pay.p2p':
         return const P2pPage();
       case 'crm.callcenter':
@@ -355,9 +355,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       case 'my.speaking':
         return const SpeakingPage();
       case 'school.journal':
-        return MasterDetail(master: const JournalPage(), hint: tr('Jurnalni tanlang — darslar va baholar shu yerda ochiladi.'));
+        return MasterDetail(master: const JournalPage(), hint: tr('Jurnalni tanlang, darslar va baholar shu yerda ochiladi.'));
       case 'school.attendance':
-        return MasterDetail(master: const SchoolAttendancePage(), hint: tr('Sinfni tanlang — darslar va davomat shu yerda ochiladi.'));
+        return MasterDetail(master: const SchoolAttendancePage(), hint: tr('Sinfni tanlang, darslar va davomat shu yerda ochiladi.'));
       case 'school.reports':
         return const SchoolReportPage();
       case 'my.payments':
@@ -462,7 +462,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           icon: Icons.support_agent_outlined,
           color: colored ? Koshin.feruza : null,
           label: tr('Murojaatlar'),
-          page: MasterDetail(master: const SupportPage(), hint: tr('Murojaatni tanlang — yozishma shu yerda ochiladi.')),
+          page: MasterDetail(master: const SupportPage(), hint: tr('Murojaatni tanlang, yozishma shu yerda ochiladi.')),
         ),
     ];
     return SettingsPage(groups: <MenuGroup>[

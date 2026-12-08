@@ -286,7 +286,7 @@ class _CheckinPageState extends State<CheckinPage> {
                 textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 15, shadows: <Shadow>[Shadow(blurRadius: 6)])),
             const SizedBox(height: 6),
             Text(
-              _keyboardSeen != null ? tr('Tashqi skaner ishlayapti') : tr('Bluetooth yoki USB skaner ulansa — kartani skanerlang, kod o\'zi yuboriladi'),
+              _keyboardSeen != null ? tr('Tashqi skaner ishlayapti') : tr('Bluetooth yoki USB skaner ulansa, kartani skanerlang, kod o\'zi yuboriladi'),
               textAlign: TextAlign.center,
               style: TextStyle(color: _keyboardSeen != null ? const Color(0xFF86EFAC) : Colors.white70, fontSize: 12.5),
             ),
@@ -370,7 +370,7 @@ class _CheckinPageState extends State<CheckinPage> {
         child: Text(
           <String>[
             if (_groupMode) tr("Faqat shu guruh o'quvchilari bugungi darsga «keldi» deb belgilanadi"),
-            seen ? tr('Tashqi skaner ishlayapti') : tr("USB yoki Bluetooth skanerni ulang — kartani skanerlang, kod o'zi yuboriladi"),
+            seen ? tr('Tashqi skaner ishlayapti') : tr("USB yoki Bluetooth skanerni ulang, kartani skanerlang: kod o'zi yuboriladi"),
           ].join('\n'),
           textAlign: TextAlign.center,
           style: TextStyle(color: seen ? const Color(0xFF86EFAC) : Colors.white70, fontSize: 13.5),

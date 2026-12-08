@@ -184,7 +184,7 @@ class _TopicTestsPageState extends State<TopicTestsPage> {
           if (exam['questions'] is List)
             Text(tr('{0} ta savol', <Object?>[asRawList(exam['questions']).length]), style: TextStyle(color: AppColors.muted)),
           const SizedBox(height: AppSpacing.m),
-          Text(tr("Testni veb-versiyada (Testlar bo'limi) ko'rib chiqing, guruhlarni belgilang va e'lon qiling — shundan keyin o'quvchilarga ochiladi.")),
+          Text(tr("Testni veb-versiyada (Testlar bo'limi) ko'rib chiqing, guruhlarni belgilang va e'lon qiling, shundan keyin o'quvchilarga ochiladi.")),
         ]),
         actions: <Widget>[
           TextButton(

@@ -647,7 +647,7 @@ class _DuelBoardState extends State<DuelBoard> with _QuestionTimer<DuelBoard> {
         ),
         const SizedBox(height: 12),
         Row(children: <Widget>[
-          Expanded(child: Text(tr("Tez va to'g'ri javob — ko'proq ball."), style: TextStyle(color: AppColors.muted, fontSize: 13))),
+          Expanded(child: Text(tr("Tez va to'g'ri javob ko'proq ball beradi."), style: TextStyle(color: AppColors.muted, fontSize: 13))),
           SecondsBadge(seconds: questionLeft),
         ]),
         const SizedBox(height: 12),

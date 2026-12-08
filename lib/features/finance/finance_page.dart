@@ -164,7 +164,7 @@ class _TodayTab extends StatelessWidget {
             if (asInt(payments['total'], items.length) > items.length)
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.m),
-                child: Text(tr("Yana {0} ta to'lov — to'liq ro'yxat veb-versiyada.", <Object?>[asInt(payments['total']) - items.length]),
+                child: Text(tr("Yana {0} ta to'lov. To'liq ro'yxat veb-versiyada.", <Object?>[asInt(payments['total']) - items.length]),
                     textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
               ),
           ],
@@ -270,7 +270,7 @@ class _PendingTransferRowState extends State<_PendingTransferRow> {
               Text('${_side(asMap(transfer['from']))} → ${_side(asMap(transfer['to']))}', style: const TextStyle(fontWeight: FontWeight.w600)),
               Text(
                 <String>[
-                  incoming ? tr('Sizga yuborilgan — qabul qiling') : tr('Qabul kutilmoqda'),
+                  incoming ? tr('Sizga yuborilgan: qabul qiling') : tr('Qabul kutilmoqda'),
                   if (asText(transfer['note']).isNotEmpty) asText(transfer['note']),
                 ].join(' · '),
                 style: TextStyle(color: AppColors.muted, fontSize: 13),

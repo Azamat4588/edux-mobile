@@ -114,7 +114,7 @@ class _GameResultViewState extends State<GameResultView> {
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
             child: Text(
               result.mistakes > 0
-                  ? tr("{0} ta xato — to'g'ri javoblarni ko'rib chiqing.", <Object?>[result.mistakes])
+                  ? tr("{0} ta xato: to'g'ri javoblarni ko'rib chiqing.", <Object?>[result.mistakes])
                   : tr("Hammasi to'g'ri yoki javobsiz qolgan savollar."),
               style: TextStyle(color: AppColors.muted, fontSize: 13),
             ),

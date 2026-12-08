@@ -125,7 +125,7 @@ class _KioskPageState extends State<KioskPage> {
                   Text(tr('Telefonni kirishga qo\'ying'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                   const SizedBox(height: 6),
                   Text(
-                    tr("O'quvchilar kartasini old kameraga ko'rsatadi yoki yuzini tanitadi — kelgani qayd etiladi va ota-onasiga xabar boradi. Telefonni zaryadga ulab, shtativga qo'ying."),
+                    tr("O'quvchilar kartasini old kameraga ko'rsatadi yoki yuzini tanitadi: kelgani qayd etiladi va ota-onasiga xabar boradi. Telefonni zaryadga ulab, shtativga qo'ying."),
                     style: TextStyle(color: AppColors.muted),
                   ),
                 ]),

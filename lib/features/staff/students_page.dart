@@ -219,7 +219,7 @@ class _StudentsPageState extends State<StudentsPage> {
                                                 child: Text(tr('Yana {0} ta', <Object?>[_total - _items.length])),
                                               ),
                                       )
-                                    : Text(tr('Yana {0} ta — qidiruvni aniqlashtiring', <Object?>[_total - _items.length]),
+                                    : Text(tr('Yana {0} ta, qidiruvni aniqlashtiring', <Object?>[_total - _items.length]),
                                         textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
                               );
                             }

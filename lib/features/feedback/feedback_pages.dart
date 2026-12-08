@@ -424,7 +424,7 @@ class _FeedbackFormState extends State<FeedbackForm> with AutomaticKeepAliveClie
           maxLength: 3000,
           enabled: !_busy,
           textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(labelText: tr('Fikringiz'), alignLabelWithHint: true, hintText: tr('Nima bo\'ldi, qachon va qayerda — batafsil yozing.')),
+          decoration: InputDecoration(labelText: tr('Fikringiz'), alignLabelWithHint: true, hintText: tr('Nima bo\'ldi, qachon va qayerda: batafsil yozing.')),
         ),
         if (rules.allowed) ...<Widget>[
           if (_files.isNotEmpty) ...<Widget>[

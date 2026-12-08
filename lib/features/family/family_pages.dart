@@ -603,7 +603,7 @@ class _ReEnrollCardState extends State<_ReEnrollCard> {
         builder: (sheet, setSheet) => Padding(
           padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(sheet).bottom),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: <Widget>[
-            Text(tr('Sababini qisqacha yozing — bu bizga yaxshilanishga yordam beradi.'), style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(tr('Sababini qisqacha yozing, bu bizga yaxshilanishga yordam beradi.'), style: const TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
             Wrap(spacing: 6, runSpacing: 6, children: <Widget>[
               for (final r in _reasons)
@@ -758,7 +758,7 @@ class BookingPage extends StatelessWidget {
                   child: ToneBox(
                     color: AppColors.success,
                     padding: const EdgeInsets.all(12),
-                    child: Text(tr('Qayta dars krediti: {0} ta — bron qilishda bepul ishlatiladi.', <Object>[credits.length])),
+                    child: Text(tr('Qayta dars krediti: {0} ta. Bron qilishda bepul ishlatiladi.', <Object>[credits.length])),
                   ),
                 ),
               SectionTitle(tr("Bo'sh vaqtlar")),
@@ -826,7 +826,7 @@ class _BookingCard extends StatelessWidget {
       final free = DateTime.tryParse(asText(row['free_until']))?.isAfter(DateTime.now()) ?? true;
       final ok = await confirm(
         context,
-        free ? tr('Dars bekor qilinsinmi? Hozir bepul — qayta dars krediti beriladi.') : tr('Dars bekor qilinsinmi? {0} soatdan kam qolgani uchun dars haqi olinadi.', <Object>[cancelHours]),
+        free ? tr('Dars bekor qilinsinmi? Hozir bepul: qayta dars krediti beriladi.') : tr('Dars bekor qilinsinmi? {0} soatdan kam qolgani uchun dars haqi olinadi.', <Object>[cancelHours]),
         action: tr('Bekor qilish'),
         danger: true,
       );

@@ -13,7 +13,7 @@ const Map<String, String> gameSourceLabels = <String, String>{
 };
 
 const Map<String, String> gameSourceHintLabels = <String, String>{
-  'bank': 'Fanni tanlang — savollar savollar bazasidan olinadi.',
+  'bank': 'Fanni tanlang: savollar savollar bazasidan olinadi.',
   'words': "O'qituvchingiz tuzgan so'z to'plamlari bilan o'ynaladi.",
   'math': 'Misollar har safar yangidan tuziladi. Sinfingizga mos darajani tanlang.',
 };
@@ -41,18 +41,18 @@ const Map<String, String> gameSources = <String, String>{
 /// Qisqa tavsif (katalog kartasi, darsdagi o'yin).
 const Map<String, String> gameDescriptionLabels = <String, String>{
   'quiz': "90 soniyada 15 ta savol. Hammasiga javob bersangiz, qolgan vaqt ballga qo'shiladi.",
-  'truefalse': "Savol va bitta javob chiqadi — to'g'rimi? 60 soniya, ketma-ket to'g'ri javoblarga bonus.",
+  'truefalse': "Savol va bitta javob chiqadi: to'g'rimi? 60 soniya, ketma-ket to'g'ri javoblarga bonus.",
   'millionaire': '10 bosqich, savollar qiyinlashib boradi. 50/50 va savolni almashtirish yordami bor.',
-  'survival': '3 ta jon. Har xato bitta jonni oladi — iloji boricha uzoq chiday oling.',
+  'survival': '3 ta jon. Har xato bitta jonni oladi. Iloji boricha uzoq chiday oling.',
   'duel': 'Guruhdoshingizning natijasi (yoki bot) bilan bir xil 10 ta savolda bellashing.',
   'match': "Yopiq kartalarni ochib, so'z va ma'nosini juftlang. Kam xato — ko'p ball.",
   'memory': "Hamma kartalar ochiq: chapdagi so'zni o'ngdagi ma'nosi bilan tez juftlang.",
   'scramble': "Ma'nosi berilgan so'zni aralash harflardan yig'ing. 3 daqiqa.",
   'hangman': "Ma'nosiga qarab so'zni harfma-harf toping. Har so'zga 6 ta xato.",
   'crossword': "To'plamdagi so'zlardan avtomatik tuzilgan kichik krossvord.",
-  'typing': "Tarjimasi chiqadi — so'zni yozing. 2 daqiqada 15 ta so'z.",
+  'typing': "Tarjimasi chiqadi, so'zni yozing. 2 daqiqada 15 ta so'z.",
   'flashcards': "O'rganish rejimi: kartani ag'daring, «Bilaman» yoki «Bilmayman». Bilmaganlaringiz qaytadi.",
-  'sorting': "Bir nechta to'plam so'zlari aralashgan — har birini o'z to'plamiga ajrating.",
+  'sorting': "Bir nechta to'plam so'zlari aralashgan: har birini o'z to'plamiga ajrating.",
   'mathsprint': "60 soniyada iloji boricha ko'p misol yeching.",
   'sequence': 'Sonlar qatorining qoidasini toping va keyingi sonni yozing.',
   'numsort': 'Sonlarni toifalarga ajrating: juft/toq, tub/murakkab, kasrlar, ishoralar.',
@@ -147,7 +147,7 @@ String? gameBlockedReason(Map<String, dynamic> catalog, String game) {
   }
   final sets = asList(catalog['sets'], 'sets').length;
   if (game == 'sorting' && sets < 2) return "Kamida 2 ta so'z to'plami kerak — o'qituvchidan so'rang.";
-  return sets == 0 ? "So'z to'plami kerak — o'qituvchidan so'rang." : null;
+  return sets == 0 ? "So'z to'plami kerak: o'qituvchidan so'rang." : null;
 }
 
 /// O'yinning eng yaxshi natijasi (barcha manbalar bo'yicha) — katalog kartasida.

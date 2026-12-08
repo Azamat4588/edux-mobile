@@ -516,7 +516,7 @@ class _P2pTransferPageState extends State<P2pTransferPage> with WidgetsBindingOb
             const SizedBox(width: 10),
             Expanded(
               child: Text(expired
-                  ? tr("Muddat tugadi. Agar pulni o'tkazgan bo'lsangiz, kuting — kassir tekshiradi. Aks holda yangi summa oling.")
+                  ? tr("Muddat tugadi. Agar pulni o'tkazgan bo'lsangiz, kuting: kassir tekshiradi. Aks holda yangi summa oling.")
                   : tr("Shu vaqt ichida o'tkazing: {0}", <Object?>[countdown(left)])),
             ),
           ]),
@@ -533,7 +533,7 @@ class _P2pTransferPageState extends State<P2pTransferPage> with WidgetsBindingOb
             child: Text('${p2pAmountText(amount)} ${tr("so'm")}', style: TextStyle(fontSize: 36, fontWeight: FontWeight.w800, color: AppColors.ink, letterSpacing: 0.5)),
           ),
           if (amount != base && base > 0)
-            Text(tr("Summa {0} dan biroz farq qiladi — shu farq to'lovingizni aniqlaydi. Yaxlitlamang.", <Object?>[money(base)]),
+            Text(tr("Summa {0} dan biroz farq qiladi: shu farq to'lovingizni aniqlaydi. Yaxlitlamang.", <Object?>[money(base)]),
                 textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted, fontSize: 12.5)),
           const SizedBox(height: 8),
           TextButton.icon(onPressed: amount > 0 ? () => _copy('$amount', tr('Summa')) : null, icon: const Icon(Icons.copy, size: 18), label: Text(tr('Summani nusxalash'))),

@@ -1072,7 +1072,7 @@ class _StoryCardState extends State<_StoryCard> {
       return AppCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
           Text(
-            tr("EduX ishingizda nimani o'zgartirdi? Fikringiz va natijangiz roziligingiz bilan saytimizdagi «Bizni tanlaganlar» bo'limida chiqadi — boshqa markazlarga tanlashda yordam beradi."),
+            tr("EduX ishingizda nimani o'zgartirdi? Fikringiz va natijangiz roziligingiz bilan saytimizdagi «Bizni tanlaganlar» bo'limida chiqadi va boshqa markazlarga tanlashda yordam beradi."),
             style: TextStyle(color: AppColors.muted, fontSize: 13),
           ),
           if (_story.isNotEmpty) ...<Widget>[

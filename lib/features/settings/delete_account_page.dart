@@ -89,7 +89,7 @@ class _DeleteAccountPageState extends State<DeleteAccountPage> {
               Text(tr("Hisobni o'chirsangiz, ismingiz, telefon raqamingiz, emailingiz, Telegram bog'lanishi va parolingiz o'chiriladi. Barcha qurilmalardagi kirishlar yopiladi. Hisobni qayta tiklab bo'lmaydi.")),
               const SizedBox(height: 8),
               Text(
-                tr("O'quv markazi yoki maktabga tegishli yozuvlar (baholar, davomat, to'lovlar) tashkilotda qoladi va «O'chirilgan foydalanuvchi» nomi bilan ko'rinadi — ularni tashkilot qonunga ko'ra saqlaydi. To'liq o'chirishni tashkilotingizdan so'rashingiz mumkin."),
+                tr("O'quv markazi yoki maktabga tegishli yozuvlar (baholar, davomat, to'lovlar) tashkilotda qoladi va «O'chirilgan foydalanuvchi» nomi bilan ko'rinadi: ularni tashkilot qonunga ko'ra saqlaydi. To'liq o'chirishni tashkilotingizdan so'rashingiz mumkin."),
                 style: TextStyle(color: AppColors.muted),
               ),
             ]),

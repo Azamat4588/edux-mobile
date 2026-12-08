@@ -106,7 +106,7 @@ class AssignmentCard extends StatelessWidget {
             ),
           ] else if (!graded && asText(assignment['ai_mode'], 'off') != 'off' && asText(submission['content']).isNotEmpty) ...<Widget>[
             const SizedBox(height: 6),
-            Text(tr('AI javobingizni tekshirmoqda — birozdan keyin sahifani yangilang.'), style: TextStyle(color: AppColors.muted, fontSize: 13)),
+            Text(tr('AI javobingizni tekshirmoqda. Birozdan keyin sahifani yangilang.'), style: TextStyle(color: AppColors.muted, fontSize: 13)),
           ],
           if (asText(submission['feedback']).isNotEmpty) ...<Widget>[
             const SizedBox(height: 8),

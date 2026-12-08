@@ -124,7 +124,7 @@ class ScannerHubPage extends StatelessWidget {
                 child: Column(children: <Widget>[
                   _Tip(Icons.crop_free, tr("Varaqaning to'rt burchagidagi qora kvadrat belgilar ekranda ko'rinsin.")),
                   _Tip(Icons.light_mode_outlined, tr("Yorug' joyda, soya tushirmasdan suratga oling; qorong'ida chiroqni yoqing.")),
-                  _Tip(Icons.pan_tool_alt_outlined, tr("Telefonni varaqa ustida tekis ushlang — ilova o'zi suratga oladi.")),
+                  _Tip(Icons.pan_tool_alt_outlined, tr("Telefonni varaqa ustida tekis ushlang: ilova o'zi suratga oladi.")),
                   _Tip(Icons.repeat, tr('Ketma-ket rejim: tekshirilgan varaqani olib, keyingisini qo\'ying.')),
                   _Tip(Icons.wifi_off, tr("Internet bo'lmasa ham ishlaydi: varaqalar telefonda saqlanadi va keyin yuboriladi.")),
                 ]),

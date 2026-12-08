@@ -215,7 +215,7 @@ class _SchoolClassAttendancePageState extends State<SchoolClassAttendancePage> {
                             ToneBox(
                               color: AppColors.brand,
                               padding: const EdgeInsets.all(12),
-                              child: Text(tr("Bu darsni faqat fan o'qituvchisi belgilaydi — siz ko'rib turibsiz.")),
+                              child: Text(tr("Bu darsni faqat fan o'qituvchisi belgilaydi; siz ko'rib turibsiz.")),
                             )
                           else
                             Wrap(spacing: 8, runSpacing: 8, children: <Widget>[

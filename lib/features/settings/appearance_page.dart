@@ -74,7 +74,7 @@ class AppearancePage extends StatelessWidget {
           _Section(
             title: tr('Animatsiya'),
             hint: systemReduced
-                ? tr("Telefoningizda «Harakatni kamaytirish» yoqilgan — faqat yumshoq so'nish qoladi.")
+                ? tr("Telefoningizda «Harakatni kamaytirish» yoqilgan: faqat yumshoq so'nish qoladi.")
                 : tr("«Kam» — faqat yumshoq so'nish, «O'chiq» — hech qanday harakat."),
             child: _Segments(values: const <String>['full', 'reduced', 'off'], labels: motionLabels, selected: choice.motion, onSelect: (value) => apply('motion', value)),
           ),

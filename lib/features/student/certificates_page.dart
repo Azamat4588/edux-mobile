@@ -144,7 +144,7 @@ class MockResultSummary extends StatelessWidget {
       ]),
       if (result['pending'] == true) ...<Widget>[
         const SizedBox(height: 8),
-        Text(tr("Ba'zi bo'limlarni o'qituvchi hali baholamagan — natija keyin yangilanadi."), style: TextStyle(color: AppColors.warning, fontSize: 13)),
+        Text(tr("Ba'zi bo'limlarni o'qituvchi hali baholamagan, natija keyin yangilanadi."), style: TextStyle(color: AppColors.warning, fontSize: 13)),
       ],
       if (sections.isNotEmpty) ...<Widget>[
         const SizedBox(height: 10),

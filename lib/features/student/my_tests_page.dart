@@ -715,7 +715,7 @@ class AttemptResultPage extends StatelessWidget {
                 AppCard(child: MockResultSummary(result: asMap(data['mock_result']))),
               ] else if (asInt(data['pending']) > 0) ...<Widget>[
                 const SizedBox(height: 12),
-                Text(tr("{0} ta ochiq javobni o'qituvchi baholaydi — ball keyin yangilanadi.", <Object?>[asInt(data['pending'])]),
+                Text(tr("{0} ta ochiq javobni o'qituvchi baholaydi, ball keyin yangilanadi.", <Object?>[asInt(data['pending'])]),
                     textAlign: TextAlign.center, style: TextStyle(color: AppColors.warning)),
               ],
               if (data['review_later'] == true) ...<Widget>[

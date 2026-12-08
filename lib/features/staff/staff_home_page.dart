@@ -62,9 +62,9 @@ class StaffHomePage extends StatelessWidget {
       case 'cashier':
         return tr("Bugungi to'lovlar va qarzdorlar. To'lov qabul qilish — pastdagi katta tugma.");
       case 'marketer':
-        return tr("Yangi murojaatlarga tezroq javob bering — har bir qo'ng'iroq yangi o'quvchi bo'lishi mumkin.");
+        return tr("Yangi murojaatlarga tezroq javob bering: har bir qo'ng'iroq yangi o'quvchi bo'lishi mumkin.");
     }
-    return tr('Bugun nima qilish kerak — birinchi: qarzdorlar, tushum, darslar va murojaatlar.');
+    return tr('Birinchi navbatda bugun nima qilish kerakligi: qarzdorlar, tushum, darslar va murojaatlar.');
   }
 
   /// Hero asosiy harakati (veb: heroAction): rahbar va kassir — to'lov qabul qilish, qolganlar — birinchi asosiy tezkor tugma.

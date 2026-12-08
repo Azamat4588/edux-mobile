@@ -162,7 +162,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
     final parts = asList(exam['parts'], 'parts');
     final sessions = asList(info['sessions'], 'sessions');
     return ListView(padding: readable(context, const EdgeInsets.all(16)), children: <Widget>[
-      Text(tr("Og'zaki imtihonga tayyorlaning: AI imtihonchi savol beradi, siz gapirasiz — har javobga izoh va oxirida taxminiy ball."),
+      Text(tr("Og'zaki imtihonga tayyorlaning: AI imtihonchi savol beradi, siz gapirasiz va har javobga izoh, oxirida taxminiy ball olasiz."),
           style: TextStyle(color: AppColors.muted)),
       const SizedBox(height: 12),
       AppCard(

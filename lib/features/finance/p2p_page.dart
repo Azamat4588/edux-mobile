@@ -124,7 +124,7 @@ class _P2pPageState extends State<P2pPage> {
                     if (!manual)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: Text(tr("Qo'lda tasdiqlash sozlamada o'chirilgan — faqat ko'rish."), style: TextStyle(color: AppColors.muted)),
+                        child: Text(tr("Qo'lda tasdiqlash sozlamada o'chirilgan: faqat ko'rish."), style: TextStyle(color: AppColors.muted)),
                       ),
                     if (children.isEmpty) EmptyState(icon: Icons.credit_card, text: empty) else ...children,
                   ]),

@@ -111,7 +111,7 @@ class _PayLinkPageState extends State<PayLinkPage> {
       final url = Uri.tryParse(asText(data['url']));
       if (url == null) throw ApiException(500, tr("To'lov sahifasini ochib bo'lmadi. Qayta urinib ko'ring."));
       await launchUrl(url, mode: LaunchMode.externalApplication);
-      if (mounted) showMessage(context, tr("To'lov tasdiqlangach, balans shu sahifada yangilanadi — «Yangilash» tugmasini bosing."));
+      if (mounted) showMessage(context, tr("To'lov tasdiqlangach, balans shu sahifada yangilanadi: «Yangilash» tugmasini bosing."));
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = error.message);
     } finally {
@@ -150,7 +150,7 @@ class _PayLinkPageState extends State<PayLinkPage> {
         padding: const EdgeInsets.all(20),
         children: <Widget>[
           if (info == null) ...<Widget>[
-            Text(tr("Markaz SMS yoki Telegram orqali yuborgan to'lov havolasini qo'ying — hisobga kirmasdan to'lash mumkin."),
+            Text(tr("Markaz SMS yoki Telegram orqali yuborgan to'lov havolasini qo'ying: hisobga kirmasdan to'lash mumkin."),
                 style: TextStyle(color: AppColors.muted)),
             const SizedBox(height: 16),
             TextField(

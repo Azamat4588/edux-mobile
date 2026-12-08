@@ -333,7 +333,7 @@ class _Intro extends StatelessWidget {
         Text(
             staff
                 ? tr("Xat, e'lon, dars rejasi yoki test savollarini tayyorlashda yordam so'rang.")
-                : tr("Tushunmagan mavzuingizni so'rang. Ustoz javobni aytmaydi — o'zingiz yechishingizga yordam beradi."),
+                : tr("Tushunmagan mavzuingizni so'rang. Ustoz javobni aytmaydi, o'zingiz yechishingizga yordam beradi."),
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.ink, fontSize: 15)),
         const SizedBox(height: 6),

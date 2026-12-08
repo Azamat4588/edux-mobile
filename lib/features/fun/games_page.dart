@@ -186,7 +186,7 @@ class GameSourceSheet extends StatelessWidget {
           const SizedBox(height: 14),
           Text(prompt, style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
-          if (items.isEmpty) EmptyState(text: tr("So'z to'plami kerak — o'qituvchidan so'rang.")),
+          if (items.isEmpty) EmptyState(text: tr("So'z to'plami kerak: o'qituvchidan so'rang.")),
           for (final item in items) ...<Widget>[
             AppCard(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

@@ -112,7 +112,7 @@ class AchievementsPage extends StatelessWidget {
               if (recent.isEmpty && badges.every((item) => item['earned_at'] == null))
                 EmptyState(
                   icon: Icons.emoji_events_outlined,
-                  text: tr("Test topshiring, o'yin o'ynang yoki laboratoriya topshirig'ini bajaring — XP va nishonlar shu yerda to'planadi."),
+                  text: tr("Test topshiring, o'yin o'ynang yoki laboratoriya topshirig'ini bajaring: XP va nishonlar shu yerda to'planadi."),
                 ),
               ],
               if (!hasXp && wallet == null)

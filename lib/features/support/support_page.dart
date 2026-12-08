@@ -138,7 +138,7 @@ class _SupportPageState extends State<SupportPage> {
           return ListView(
             padding: readable(context, const EdgeInsets.fromLTRB(16, 12, 16, 96)),
             children: <Widget>[
-              Text(tr("Savol, xatolik yoki taklifingizni yozing — EduX jamoasi javob beradi. Javob kelganda shu yerda ko'rinadi."),
+              Text(tr("Savol, xatolik yoki taklifingizni yozing, EduX jamoasi javob beradi. Javob kelganda shu yerda ko'rinadi."),
                   style: TextStyle(color: AppColors.muted)),
               if (contacts.isNotEmpty) ...<Widget>[
                 const SizedBox(height: 12),

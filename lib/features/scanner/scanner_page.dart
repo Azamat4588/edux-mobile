@@ -416,17 +416,17 @@ class _ScannerPageState extends State<ScannerPage> with WidgetsBindingObserver {
       case _Hint.closer:
         return tr('Yaqinroq keling');
       case _Hint.dark:
-        return tr("Qorong'i — chiroqni yoqing");
+        return tr("Qorong'i, chiroqni yoqing");
       case _Hint.blurry:
         return tr('Telefonni qimirlatmang');
       case _Hint.hold:
-        return ScannerPrefs.autoCapture ? tr('Ushlab turing...') : tr('Tayyor — suratga oling');
+        return ScannerPrefs.autoCapture ? tr('Ushlab turing...') : tr('Tayyor, suratga oling');
       case _Hint.reading:
         return tr("O'qilmoqda...");
       case _Hint.ready:
         return tr('Tayyor');
       case _Hint.removeSheet:
-        return tr('Tekshirildi — keyingi varaqani qo\'ying');
+        return tr('Tekshirildi, keyingi varaqani qo\'ying');
       case _Hint.error:
         return _errorText ?? tr('Varaqani qayta suratga oling.');
     }

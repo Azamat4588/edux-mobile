@@ -179,7 +179,7 @@ class PlatformDashboardPage extends StatelessWidget {
               style: TextStyle(color: AppColors.muted, fontSize: 13),
             ),
             const SizedBox(height: 4),
-            Text(tr('Narxlar, sayt, sozlamalar va server — veb panelda.'), style: TextStyle(color: AppColors.muted, fontSize: 13)),
+            Text(tr('Narxlar, sayt, sozlamalar va server veb panelda.'), style: TextStyle(color: AppColors.muted, fontSize: 13)),
           ]);
         },
       ),
@@ -445,7 +445,7 @@ class _PlatformOrganizationPageState extends State<PlatformOrganizationPage> {
                 ]),
               ),
             const SizedBox(height: 12),
-            Text(tr('Modullar, tarif, narx va integratsiyalar — veb panelda (Tashkilotlar).'), style: TextStyle(color: AppColors.muted, fontSize: 13)),
+            Text(tr('Modullar, tarif, narx va integratsiyalar veb panelda (Tashkilotlar).'), style: TextStyle(color: AppColors.muted, fontSize: 13)),
           ]);
         },
       ),

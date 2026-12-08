@@ -263,7 +263,7 @@ class _LeadPageState extends State<LeadPage> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                         Text(tr('Mos guruh'), style: const TextStyle(fontWeight: FontWeight.w700)),
                         Text(
-                          _criteria(lead).isEmpty ? tr("Qulay kunlar va vaqtni kiriting — tanlov aniqroq bo'ladi.") : _criteria(lead),
+                          _criteria(lead).isEmpty ? tr("Qulay kunlar va vaqtni kiriting, tanlov aniqroq bo'ladi.") : _criteria(lead),
                           style: TextStyle(color: AppColors.muted, fontSize: 13),
                         ),
                       ]),

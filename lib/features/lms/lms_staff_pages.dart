@@ -302,7 +302,7 @@ class _LmsAnnouncementsPageState extends State<LmsAnnouncementsPage> {
                   }
                   if (items.isEmpty) {
                     return ListView(children: <Widget>[
-                      EmptyState(icon: Icons.campaign_outlined, text: tr("Bu kursda hali e'lon yo'q. Yangi dars, uchrashuv yoki eslatma haqida yozing — o'quvchilarga xabar boradi.")),
+                      EmptyState(icon: Icons.campaign_outlined, text: tr("Bu kursda hali e'lon yo'q. Yangi dars, uchrashuv yoki eslatma haqida yozing, o'quvchilarga xabar boradi.")),
                     ]);
                   }
                   return ListView.separated(
