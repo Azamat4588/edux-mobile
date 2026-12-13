@@ -442,7 +442,7 @@ class _KoshinPanel extends StatelessWidget {
         if (!wide) const SizedBox(height: 18),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
           Text(
-            tr("Testlar, to'lovlar, davomat va jurnal — bitta oynada."),
+            tr("Testlar, to'lovlar, davomat va jurnal bitta oynada."),
             style: AppTheme.display(size: wide ? 40 : 25, color: Colors.white).copyWith(height: 1.06),
           ),
           SizedBox(height: wide ? 30 : 16),

@@ -656,6 +656,10 @@ class Session extends ChangeNotifier implements ApiCredentials {
   }
 
   Future<void> _accept(Map<String, dynamic> data) async {
+    // Server 2.108+: parolsiz kirish (kod, Telegram, havola) ham ikki bosqichli kirishga bo'ysunadi.
+    if (data['two_factor'] == true) {
+      throw ApiException(403, tr("Hisobingizda ikki bosqichli kirish yoqilgan. Parol bilan kiring, so'ng ilovadagi kodni kiriting."));
+    }
     final token = asText(data['token']);
     if (token.isEmpty) throw ApiException(500, tr("Kirib bo'lmadi. Qayta urinib ko'ring."));
     _token = token;
