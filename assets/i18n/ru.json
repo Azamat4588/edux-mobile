@@ -4831,5 +4831,9 @@
 "Hisobingizda ikki bosqichli kirish yoqilgan. Parol bilan kiring, so'ng ilovadagi kodni kiriting.": "В аккаунте включён двухэтапный вход. Войдите по паролю, затем введите код из приложения.",
 "Ipak": "Шёлк",
 "Kunduzgi ish, girih naqshi bilan": "Для работы днём, с узором гирих",
-"{0} tasi sababli": "из них по уважительной: {0}"
+"{0} tasi sababli": "из них по уважительной: {0}",
+"{0} tasi oldinda": "впереди: {0}",
+"Hammasi o'tdi": "Все прошли",
+"hozir: {0}": "сейчас: {0}",
+"ta dars bugun o'tdi": "уроков сегодня прошло"
 }

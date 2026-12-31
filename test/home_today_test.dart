@@ -61,6 +61,28 @@ void main() {
     expect(attendance.hint, isNotEmpty);
   });
 
+  test("o'qituvchi: maktab darslari ikki marta sanalmaydi, keyingi dars vaqt bo'yicha", () {
+    final overview = <String, dynamic>{
+      'crm': <String, dynamic>{'active_students': 0, 'trial': 0},
+      'school': <String, dynamic>{'lessons_today': 2},
+    };
+    // crm/timetable maktab darslarini ham qaytaradi: 2 ta dars — 2 (ilgari 4).
+    final lessons = <Map<String, dynamic>>[
+      <String, dynamic>{'kind': 'school', 'status': 'planned', 'start': '08:00', 'end': '08:45', 'group': <String, dynamic>{'name': 'M-11'}},
+      <String, dynamic>{'kind': 'school', 'status': 'planned', 'start': '08:55', 'end': '09:40', 'group': <String, dynamic>{'name': 'M-11'}},
+    ];
+    final morning = teacherToday(overview, lessons: lessons, now: DateTime(2026, 12, 31, 8, 30));
+    expect(morning.first.value, '2');
+    expect(morning.map((card) => card.key), isNot(contains('students'))); // o'z guruhi yo'q
+    final live = teacherFacts(overview, lessons: lessons, now: DateTime(2026, 12, 31, 8, 30));
+    expect(live.first.value, '08:00–08:45');
+    final later = teacherFacts(overview, lessons: lessons, now: DateTime(2026, 12, 31, 12, 20));
+    expect(later.first.value, '2'); // ikkalasi o'tdi
+    expect(upcomingLessons(lessons, now: DateTime(2026, 12, 31, 8, 50)).length, 1);
+    // CRM yo'q: son maktab jadvalidan.
+    expect(lessonTotal(<String, dynamic>{'school': <String, dynamic>{'lessons_today': 5}}, const <Map<String, dynamic>>[]), 5);
+  });
+
   test('tezkor harakatlar: ko\'pi bilan 6 ta, asosiysi birinchi', () {
     final all = <String>{'crm', 'take_payments', 'students', 'attendance', 'leads', 'testing', 'scan', 'lms_staff'};
     final actions = quickActions('director', all.contains);

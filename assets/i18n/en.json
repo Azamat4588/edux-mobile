@@ -4831,5 +4831,9 @@
 "Hisobingizda ikki bosqichli kirish yoqilgan. Parol bilan kiring, so'ng ilovadagi kodni kiriting.": "Two-step sign-in is on for this account. Sign in with your password, then enter the code from the app.",
 "Ipak": "Silk",
 "Kunduzgi ish, girih naqshi bilan": "For daytime work, with the girih pattern",
-"{0} tasi sababli": "{0} excused"
+"{0} tasi sababli": "{0} excused",
+"{0} tasi oldinda": "{0} still ahead",
+"Hammasi o'tdi": "All done",
+"hozir: {0}": "now: {0}",
+"ta dars bugun o'tdi": "lessons done today"
 }

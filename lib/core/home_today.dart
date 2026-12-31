@@ -204,22 +204,41 @@ List<TodayItem> managerToday(Map<String, dynamic> overview, {Map<String, dynamic
 }
 
 /// O'qituvchi (veb: TeacherHome.vue).
-List<TodayItem> teacherToday(Map<String, dynamic> overview, {List<Map<String, dynamic>> lessons = const <Map<String, dynamic>>[]}) {
+/// Bugungi darslar soni. crm/timetable maktab darslarini ham qaytaradi (kind: school) — qayta qo'shilmaydi
+/// (veb 2.116: ilgari 2 ta dars 4 ta bo'lib chiqardi). CRM bo'lmasa — overview.school.lessons_today.
+int lessonTotal(Map<String, dynamic> overview, List<Map<String, dynamic>> lessons) =>
+    overview['crm'] is Map ? lessons.length : asInt(asMap(overview['school'])['lessons_today']);
+
+int _minutes(Object? time) {
+  final parts = asText(time).split(':');
+  return (int.tryParse(parts.first) ?? 0) * 60 + (parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0);
+}
+
+/// Hali tugamagan rejali darslar (vaqt bo'yicha; o'tib ketgan dars «keyingi» bo'lib qolmaydi).
+List<Map<String, dynamic>> upcomingLessons(List<Map<String, dynamic>> lessons, {DateTime? now}) {
+  final at = now ?? DateTime.now();
+  final current = at.hour * 60 + at.minute;
+  return lessons.where((lesson) => lesson['status'] == 'planned' && _minutes(lesson['end']) > current).toList();
+}
+
+List<TodayItem> teacherToday(Map<String, dynamic> overview, {List<Map<String, dynamic>> lessons = const <Map<String, dynamic>>[], DateTime? now}) {
   final cards = <TodayItem>[];
   final crm = asMap(overview['crm']);
-  final school = asMap(overview['school']);
   if (overview['crm'] is Map || overview['school'] is Map) {
-    final first = _firstLesson(lessons, plannedOnly: true);
+    final total = lessonTotal(overview, lessons);
+    final left = upcomingLessons(lessons, now: now).length;
     cards.add(TodayItem(
       key: 'lessons',
-      value: '${lessons.length + asInt(school['lessons_today'])}',
+      value: '$total',
       text: tr('ta darsingiz bor bugun'),
-      hint: first == null ? '' : tr('Birinchisi: {0}, {1}', <Object?>[asText(first['start']), asText(asMap(first['group'])['name'])]),
+      hint: total == 0 || lessons.isEmpty ? '' : (left > 0 ? tr('{0} tasi oldinda', <Object?>[left]) : tr("Hammasi o'tdi")),
       target: 'attendance',
       icon: 'calendar',
     ));
   }
-  if (overview['crm'] is Map) {
+  // O'z guruhi yo'q (faqat maktab sinflari) o'qituvchida «0 faol o'quvchi» chalg'itadi (veb 2.116).
+  final ownGroups = asInt(crm['active_students']) > 0 || asInt(crm['trial']) > 0 || lessons.any((lesson) => asText(lesson['kind'], 'crm') == 'crm');
+  if (overview['crm'] is Map && ownGroups) {
     cards.add(TodayItem(
       key: 'students',
       value: '${asInt(crm['active_students'])}',
@@ -228,6 +247,8 @@ List<TodayItem> teacherToday(Map<String, dynamic> overview, {List<Map<String, dy
       target: 'students',
       icon: 'academic-cap',
     ));
+  }
+  if (overview['crm'] is Map) {
     if (asInt(crm['tasks_today']) > 0) {
       cards.add(TodayItem(key: 'tasks', value: '${asInt(crm['tasks_today'])}', text: tr('ta topshiriq bajarilishi kerak'), tone: TodayTone.warning, target: 'crm.tasks', icon: 'list-checks'));
     }
@@ -467,22 +488,23 @@ List<HeroFact> managerFacts(Map<String, dynamic> overview, {Map<String, dynamic>
 }
 
 /// O'qituvchi hero faktlari (veb: TeacherHome heroFacts).
-List<HeroFact> teacherFacts(Map<String, dynamic> overview, {List<Map<String, dynamic>> lessons = const <Map<String, dynamic>>[]}) {
+List<HeroFact> teacherFacts(Map<String, dynamic> overview, {List<Map<String, dynamic>> lessons = const <Map<String, dynamic>>[], DateTime? now}) {
   final facts = <HeroFact>[];
-  final school = asMap(overview['school']);
-  if (overview['crm'] is Map || overview['school'] is Map) {
-    facts.add(HeroFact('${lessons.length + asInt(school['lessons_today'])}', tr('ta darsingiz bor bugun')));
-  }
-  Map<String, dynamic>? next;
-  for (final lesson in lessons) {
-    if (lesson['status'] == 'planned') {
-      next = lesson;
-      break;
-    }
-  }
+  final total = lessonTotal(overview, lessons);
+  final upcoming = upcomingLessons(lessons, now: now);
+  final next = upcoming.isEmpty ? null : upcoming.first;
   if (next != null) {
-    facts.add(HeroFact(asText(next['start']), tr('keyingisi: {0}', <Object?>[asText(asMap(next['group'])['name'])])));
-  } else if (asInt(asMap(overview['lms'])['to_grade']) > 0) {
+    final at = now ?? DateTime.now();
+    final live = _minutes(next['start']) <= at.hour * 60 + at.minute;
+    final group = asText(asMap(next['group'])['name']);
+    facts.add(HeroFact(live ? '${asText(next['start'])}–${asText(next['end'])}' : asText(next['start']),
+        live ? tr('hozir: {0}', <Object?>[group]) : tr('keyingisi: {0}', <Object?>[group])));
+  } else if (total > 0 && lessons.isNotEmpty) {
+    facts.add(HeroFact('$total', tr("ta dars bugun o'tdi")));
+  } else if (overview['crm'] is Map || overview['school'] is Map) {
+    facts.add(HeroFact('$total', tr('ta darsingiz bor bugun')));
+  }
+  if (asInt(asMap(overview['lms'])['to_grade']) > 0) {
     facts.add(HeroFact('${asInt(asMap(overview['lms'])['to_grade'])}', tr('ta uy vazifasini baholash kerak'), tone: TodayTone.warning));
   }
   return facts;
