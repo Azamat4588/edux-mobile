@@ -50,6 +50,15 @@ void main() {
     final guardian = studentToday(<String, dynamic>{'crm': <String, dynamic>{'balance': 0, 'attendance_30d': <String, dynamic>{'absent': 0}}}, guardian: true);
     expect(guardian.map((card) => card.key).toList(), <String>['balance', 'attendance']);
     expect(guardian.first.target, 'child.payments');
+    // Server 2.117: maktabda qoldirilgan darslar ham sanaladi, sababli alohida yoziladi.
+    final mixed = studentToday(<String, dynamic>{
+      'crm': <String, dynamic>{'balance': 0, 'attendance_30d': <String, dynamic>{'absent': 0, 'excused': 0}},
+      'school': <String, dynamic>{'absences_30d': <String, dynamic>{'absent': 2, 'excused': 1, 'late': 3}},
+    }, guardian: true);
+    final attendance = mixed.firstWhere((card) => card.key == 'attendance');
+    expect(attendance.value, '3');
+    expect(attendance.tone, TodayTone.warning);
+    expect(attendance.hint, isNotEmpty);
   });
 
   test('tezkor harakatlar: ko\'pi bilan 6 ta, asosiysi birinchi', () {

@@ -342,11 +342,17 @@ List<TodayItem> studentToday(Map<String, dynamic> insights, {bool guardian = fal
       icon: 'calendar',
     ));
   } else if (insights['crm'] is Map) {
-    final absent = asInt(asMap(crm['attendance_30d'])['absent']);
+    // Server 2.117: maktab darslari ham sanaladi (school.absences_30d) — ilgari faqat guruh darslari, maktabda
+    // qoldirgan bo'lsa ham «0» chiqardi (veb bilan bir xil).
+    final crmDays = asMap(crm['attendance_30d']);
+    final schoolDays = asMap(school['absences_30d']);
+    final absent = asInt(crmDays['absent']) + asInt(schoolDays['absent']);
+    final excused = asInt(crmDays['excused']) + asInt(schoolDays['excused']);
     cards.add(TodayItem(
       key: 'attendance',
-      value: '$absent',
+      value: '${absent + excused}',
       text: tr('marta darsga kelmagan (30 kun)'),
+      hint: excused > 0 ? tr('{0} tasi sababli', <Object?>[excused]) : '',
       tone: absent > 0 ? TodayTone.warning : TodayTone.success,
       icon: 'calendar',
     ));
