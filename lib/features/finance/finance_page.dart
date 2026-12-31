@@ -91,11 +91,20 @@ class _TodayTab extends StatelessWidget {
         final accounts = asList(asMap(data['cash'])['accounts'], 'accounts');
         final pending = asList(asMap(data['cash'])['pending'], 'pending');
         final inTransit = asInt(asMap(data['cash'])['in_transit']);
+        // Server jamlanmasi (summary.by_method, veb 2.115) — barcha to'lovlar bo'yicha; ro'yxat esa sahifalangan, undan
+        // hisoblansa kunda to'lov ko'p bo'lganda usullar yig'indisi jami bilan mos kelmasdi.
         final byMethod = <String, int>{};
-        for (final payment in items) {
-          if (payment['voided_at'] != null) continue;
-          final method = asText(payment['method']);
-          byMethod[method] = (byMethod[method] ?? 0) + asInt(payment['amount']);
+        final serverMethods = asList(summary['by_method'], 'by_method');
+        if (serverMethods.isNotEmpty) {
+          for (final row in serverMethods) {
+            byMethod[asText(row['method'])] = asInt(row['amount']);
+          }
+        } else {
+          for (final payment in items) {
+            if (payment['voided_at'] != null) continue;
+            final method = asText(payment['method']);
+            byMethod[method] = (byMethod[method] ?? 0) + asInt(payment['amount']);
+          }
         }
         return ListView(
           padding: readable(context, const EdgeInsets.fromLTRB(AppSpacing.l, AppSpacing.l, AppSpacing.l, 96)),
@@ -117,7 +126,13 @@ class _TodayTab extends StatelessWidget {
             if (byMethod.isNotEmpty)
               AppCard(
                 child: Column(children: <Widget>[
-                  for (final entry in byMethod.entries) KeyValue(tr(paymentMethods[entry.key] ?? entry.key), money(entry.value)),
+                  for (final entry in byMethod.entries)
+                    KeyValue(
+                      tr(paymentMethods[entry.key] ?? entry.key),
+                      asInt(summary['amount']) > 0
+                          ? '${money(entry.value)} · ${(entry.value * 100 / asInt(summary['amount'])).round()}%'
+                          : money(entry.value),
+                    ),
                 ]),
               ),
             if (accounts.isNotEmpty) ...<Widget>[

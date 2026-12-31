@@ -265,9 +265,12 @@ class _StudentTile extends StatelessWidget {
       title: Text(asText(student['full_name']), style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(<String>['#${asText(student['code'])}', if (groups.isNotEmpty) groups].join(', '),
           maxLines: 1, overflow: TextOverflow.ellipsis),
+      // Veb 2.114: nol balans — chiziqcha (qarzdorlar ko'zga tashlansin), qarz qizil, oldindan to'langani yashil.
       trailing: balance is num
-          ? Text(money(balance),
-              style: TextStyle(fontWeight: FontWeight.w700, color: debt ? AppColors.danger : AppColors.success, fontSize: 13))
+          ? (balance == 0
+              ? Text('—', semanticsLabel: money(0), style: TextStyle(color: AppColors.muted, fontSize: 13))
+              : Text(money(balance),
+                  style: TextStyle(fontWeight: FontWeight.w700, color: debt ? AppColors.danger : AppColors.success, fontSize: 13)))
           : null,
     );
   }
