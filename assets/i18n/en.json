@@ -4835,5 +4835,7 @@
 "{0} tasi oldinda": "{0} still ahead",
 "Hammasi o'tdi": "All done",
 "hozir: {0}": "now: {0}",
-"ta dars bugun o'tdi": "lessons done today"
+"ta dars bugun o'tdi": "lessons done today",
+"Keyingisi: {0}, {1}": "Next: {0}, {1}",
+"ta guruh darsi bugun": "group lessons today"
 }

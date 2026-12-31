@@ -4835,5 +4835,7 @@
 "{0} tasi oldinda": "впереди: {0}",
 "Hammasi o'tdi": "Все прошли",
 "hozir: {0}": "сейчас: {0}",
-"ta dars bugun o'tdi": "уроков сегодня прошло"
+"ta dars bugun o'tdi": "уроков сегодня прошло",
+"Keyingisi: {0}, {1}": "Следующий: {0}, {1}",
+"ta guruh darsi bugun": "групповых занятий сегодня"
 }

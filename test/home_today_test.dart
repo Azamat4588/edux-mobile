@@ -83,6 +83,23 @@ void main() {
     expect(lessonTotal(<String, dynamic>{'school': <String, dynamic>{'lessons_today': 5}}, const <Map<String, dynamic>>[]), 5);
   });
 
+  test("direktor: maktab darslari o'z kartasida, dars kartasida faqat guruh darslari", () {
+    final lessons = <Map<String, dynamic>>[
+      <String, dynamic>{'kind': 'crm', 'status': 'planned', 'start': '14:00', 'end': '15:30', 'group': <String, dynamic>{'name': 'IELTS'}},
+      <String, dynamic>{'kind': 'school', 'status': 'planned', 'start': '08:00', 'end': '08:45', 'group': <String, dynamic>{'name': 'M-11'}},
+    ];
+    final cards = managerToday(<String, dynamic>{
+      'crm': <String, dynamic>{'new_leads_today': 0, 'open_leads': 0},
+      'school': <String, dynamic>{'lessons_today': 1, 'year': '2026–2027'},
+    }, lessons: lessons, now: DateTime(2026, 12, 31, 12, 0));
+    final lesson = cards.firstWhere((card) => card.key == 'lessons');
+    expect(lesson.value, '1');
+    expect(cards.firstWhere((card) => card.key == 'school').value, '1');
+    // Maktabsiz markazda — hammasi bitta kartada.
+    final center = managerToday(<String, dynamic>{'crm': <String, dynamic>{}}, lessons: lessons.take(1).toList(), now: DateTime(2026, 12, 31, 16, 0));
+    expect(center.firstWhere((card) => card.key == 'lessons').value, '1');
+  });
+
   test('tezkor harakatlar: ko\'pi bilan 6 ta, asosiysi birinchi', () {
     final all = <String>{'crm', 'take_payments', 'students', 'attendance', 'leads', 'testing', 'scan', 'lms_staff'};
     final actions = quickActions('director', all.contains);

@@ -123,7 +123,7 @@ DateTime Function() homeClock = DateTime.now;
 const int todayLimit = 4;
 
 /// Direktor va administrator (veb: ManagerHome.vue).
-List<TodayItem> managerToday(Map<String, dynamic> overview, {Map<String, dynamic> dashboard = const <String, dynamic>{}, List<Map<String, dynamic>> lessons = const <Map<String, dynamic>>[]}) {
+List<TodayItem> managerToday(Map<String, dynamic> overview, {Map<String, dynamic> dashboard = const <String, dynamic>{}, List<Map<String, dynamic>> lessons = const <Map<String, dynamic>>[], DateTime? now}) {
   final cards = <TodayItem>[];
   final crm = asMap(overview['crm']);
   final counters = asMap(dashboard['counters']);
@@ -153,12 +153,18 @@ List<TodayItem> managerToday(Map<String, dynamic> overview, {Map<String, dynamic
       delta: monthDeltaPercent(incomes),
       deltaText: tr("o'tgan oyga"),
     ));
-    final first = _firstLesson(lessons);
+    // Veb 2.119: maktab moduli bo'lsa, maktab darslari o'z kartasida — bu yerda faqat guruh darslari (ilgari ikki marta);
+    // keyingi dars — vaqt bo'yicha.
+    final schoolOn = overview['school'] is Map;
+    final own = schoolOn ? lessons.where((lesson) => asText(lesson['kind'], 'crm') != 'school').toList() : lessons;
+    final upcoming = upcomingLessons(own, now: now);
     cards.add(TodayItem(
       key: 'lessons',
-      value: '${lessons.length}',
-      text: tr('ta dars bugun'),
-      hint: first == null ? '' : tr('Birinchisi: {0}, {1}', <Object?>[asText(first['start']), asText(asMap(first['group'])['name'])]),
+      value: '${own.length}',
+      text: schoolOn ? tr('ta guruh darsi bugun') : tr('ta dars bugun'),
+      hint: upcoming.isNotEmpty
+          ? tr('Keyingisi: {0}, {1}', <Object?>[asText(upcoming.first['start']), asText(asMap(upcoming.first['group'])['name'])])
+          : (own.isNotEmpty ? tr("Hammasi o'tdi") : ''),
       target: 'attendance',
       icon: 'calendar',
     ));
@@ -400,13 +406,6 @@ void _testingCards(List<TodayItem> cards, Map<String, dynamic> testing, bool pre
     target: 'exams',
     icon: 'clipboard-list',
   ));
-}
-
-Map<String, dynamic>? _firstLesson(List<Map<String, dynamic>> lessons, {bool plannedOnly = false}) {
-  for (final lesson in lessons) {
-    if (lesson['status'] == 'planned') return lesson;
-  }
-  return plannedOnly || lessons.isEmpty ? null : lessons.first;
 }
 
 /// Tezkor harakatlar (veb bosh sahifalari bilan bir xil tartib), ko'pi bilan 6 ta. Kalit — nav yorlig'i yoki maxsus amal
