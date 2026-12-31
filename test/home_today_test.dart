@@ -11,8 +11,9 @@ void main() {
       },
       lessons: <Map<String, dynamic>>[
         <String, dynamic>{'status': 'done', 'start': '09:00', 'group': <String, dynamic>{'name': 'A1'}},
-        <String, dynamic>{'status': 'planned', 'start': '14:00', 'group': <String, dynamic>{'name': 'B2'}},
+        <String, dynamic>{'status': 'planned', 'start': '14:00', 'end': '15:30', 'group': <String, dynamic>{'name': 'B2'}},
       ],
+      now: DateTime(2026, 12, 31, 10, 0),
     );
     expect(cards.map((card) => card.key).toList(), <String>['debtors', 'income', 'lessons', 'leads']);
     expect(cards.first.tone, TodayTone.danger);
