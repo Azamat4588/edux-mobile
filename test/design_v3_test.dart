@@ -31,11 +31,11 @@ void main() {
   });
 
   group('tokenlar', () {
-    test('9 shablon × 2 rejim: docs/design.md jadvalidagi aniq qiymatlar', () {
+    test('10 shablon × 2 rejim: docs/design.md jadvalidagi aniq qiymatlar', () {
       for (final template in themeOptions['template']!) {
         expect(templatePalettes[template], hasLength(2), reason: template);
       }
-      AppTheme.apply(dark: false, accent: accentOf('teal'));
+      AppTheme.apply(dark: false, accent: accentOf('teal'), choice: const ThemeChoice(template: 'classic'));
       // 3.30 «Naqsh»: yorug' varaq, qobiq tusidagi menyu, faol band — oq chip (siyoh matn).
       expect(AppColors.canvas, const Color(0xFFFAFCFD));
       expect(AppColors.card, const Color(0xFFFFFFFF));
@@ -117,7 +117,7 @@ void main() {
     });
 
     test('karta uslubi: Naqsh — chiziq + yengil soya, boshqa chegarali shablon soyasiz; Okean tekis; Bahor stiker', () {
-      AppTheme.apply(dark: false, accent: accentOf('teal'));
+      AppTheme.apply(dark: false, accent: accentOf('teal'), choice: const ThemeChoice(template: 'classic'));
       expect(AppColors.cardShadow, hasLength(2));
       AppTheme.apply(dark: false, accent: accentOf('teal'), choice: const ThemeChoice(template: 'night'));
       expect(AppColors.cardBorder, const Color(0xFFDDE5EC));
@@ -128,6 +128,10 @@ void main() {
       expect(AppColors.cardBorder, const Color(0xFFD0E4EA));
       AppTheme.apply(dark: false, accent: accentOf('teal'), choice: const ThemeChoice(template: 'spring'));
       expect(AppColors.cardShadow.first.blurRadius, 0); // «stiker» soyasi
+      // 4.0 Ipak: chiziq bor, soya yo'q.
+      AppTheme.apply(dark: false, accent: accentOf('lojuvard'), choice: const ThemeChoice(template: 'ipak'));
+      expect(AppColors.cardBorder, const Color(0xFFE4E7EC));
+      expect(AppColors.cardShadow, isEmpty);
       expect(AppRadius.kpi, greaterThan(AppRadius.card));
     });
   });
