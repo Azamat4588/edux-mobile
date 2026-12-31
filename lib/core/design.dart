@@ -15,8 +15,8 @@
 /// Har maydon uchun ruxsat etilgan qiymatlar (server: Theme::OPTIONS).
 const Map<String, List<String>> themeOptions = <String, List<String>>{
   'mode': <String>['light', 'dark', 'system'],
-  'accent': <String>['blue', 'indigo', 'violet', 'plum', 'rose', 'sunset', 'amber', 'forest', 'emerald', 'teal', 'sky', 'slate'],
-  'template': <String>['classic', 'soft', 'night', 'compact', 'school', 'atlas', 'ocean', 'graphite', 'spring'],
+  'accent': <String>['lojuvard', 'blue', 'indigo', 'violet', 'plum', 'rose', 'sunset', 'amber', 'forest', 'emerald', 'teal', 'sky', 'slate'],
+  'template': <String>['ipak', 'classic', 'soft', 'night', 'compact', 'school', 'atlas', 'ocean', 'graphite', 'spring'],
   'font': <String>['onest', 'commissioner', 'manrope', 'nunito', 'golos'],
   'size': <String>['sm', 'md', 'lg', 'xl'],
   'radius': <String>['sharp', 'rounded', 'pill'],
@@ -28,11 +28,11 @@ const Map<String, List<String>> themeOptions = <String, List<String>>{
   'motion': <String>['full', 'reduced', 'off'],
 };
 
-/// Standart qiymatlar (server: Theme::DEFAULTS; v3 — Feruza, Koshin, Onest). Mobil ilovada rejim standarti — «Qurilmaga qarab».
+/// Standart qiymatlar (server: Theme::DEFAULTS; v4 — Lojuvard, Ipak, Onest; veb 2.112). Mobil ilovada rejim standarti — «Qurilmaga qarab».
 const Map<String, String> themeDefaults = <String, String>{
   'mode': 'system',
-  'accent': 'teal',
-  'template': 'classic',
+  'accent': 'lojuvard',
+  'template': 'ipak',
   'font': 'onest',
   'size': 'md',
   'radius': 'rounded',
@@ -46,6 +46,7 @@ const Map<String, String> themeDefaults = <String, String>{
 
 /// Shablonning «auto» qiymatlari (server: Theme::TEMPLATE_DEFAULTS, veb: lib/theme.js TEMPLATES[].defaults).
 const Map<String, Map<String, String>> templateDefaults = <String, Map<String, String>>{
+  'ipak': <String, String>{'density': 'normal', 'cards': 'bordered', 'sidebar': 'full', 'pattern': 'none'},
   'classic': <String, String>{'density': 'normal', 'cards': 'bordered', 'sidebar': 'full', 'pattern': 'none'},
   'soft': <String, String>{'density': 'comfy', 'cards': 'shadow', 'sidebar': 'floating', 'pattern': 'none'},
   'night': <String, String>{'density': 'normal', 'cards': 'bordered', 'sidebar': 'full', 'pattern': 'none'},
@@ -64,6 +65,7 @@ const Map<String, Map<String, String>> themeLegacy = <String, Map<String, String
 
 /// Shablon va boshqa variantlar nomlari (tanlash panelida, tarjima kaliti — o'zbekcha matn).
 const Map<String, String> templateLabels = <String, String>{
+  'ipak': 'Ipak',
   'classic': 'Naqsh',
   'soft': 'Yumshoq',
   'night': 'Lojuvard',
@@ -77,7 +79,8 @@ const Map<String, String> templateLabels = <String, String>{
 
 /// Shablon kimga mos (Ko'rinish ekranida izoh; veb: TEMPLATES[].for).
 const Map<String, String> templateHints = <String, String>{
-  'classic': 'Har kuni ishlash uchun (standart)',
+  'ipak': 'Har kuni ishlash uchun (standart)',
+  'classic': 'Kunduzgi ish, girih naqshi bilan',
   'soft': "Ota-onalar va o'quvchilar",
   'night': 'Uzoq vaqt ishlaydiganlar',
   'compact': 'Kassir va administrator',
@@ -126,8 +129,8 @@ MotionLevel motionLevelOf(String value, {bool systemReduced = false}) {
 class ThemeChoice {
   const ThemeChoice({
     this.mode = 'system',
-    this.accent = 'teal',
-    this.template = 'classic',
+    this.accent = 'lojuvard',
+    this.template = 'ipak',
     this.font = 'onest',
     this.size = 'md',
     this.radius = 'rounded',

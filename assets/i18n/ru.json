@@ -4828,5 +4828,7 @@
 "SMS'ni telefon orqali yuborish va bank SMS'lari endi alohida EduX Shlyuz ilovasida. U telefon qulflanganda ham uzilmaydi.": "Отправка SMS через телефон и банковские SMS теперь в отдельном приложении EduX Шлюз. Оно не отключается, когда телефон заблокирован.",
 "1. Ilovani o'rnating. 2. Vebda SMS sahifasi yoki Sozlamalar → Call markazda «Ulash kodini yaratish». 3. Ilovada QR kodni skanerlang.": "1. Установите приложение. 2. В вебе на странице SMS или в Настройках → Колл-центр нажмите «Создать код подключения». 3. Отсканируйте QR-код в приложении.",
 "EduX Shlyuz ilovasini yuklab olish": "Скачать приложение EduX Шлюз",
-"Hisobingizda ikki bosqichli kirish yoqilgan. Parol bilan kiring, so'ng ilovadagi kodni kiriting.": "В аккаунте включён двухэтапный вход. Войдите по паролю, затем введите код из приложения."
+"Hisobingizda ikki bosqichli kirish yoqilgan. Parol bilan kiring, so'ng ilovadagi kodni kiriting.": "В аккаунте включён двухэтапный вход. Войдите по паролю, затем введите код из приложения.",
+"Ipak": "Шёлк",
+"Kunduzgi ish, girih naqshi bilan": "Для работы днём, с узором гирих"
 }

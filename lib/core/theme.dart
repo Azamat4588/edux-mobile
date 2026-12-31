@@ -1,5 +1,5 @@
-// EduX ko'rinishi v3 (3.9, veb 1.41 «Koshin»; 3.30 — standart shablon «Naqsh», veb 2.75), docs/design.md «Rang qiymatlari (mobil ilova uchun)»):
-// 9 shablon × yorug'/tungi palitra (aniq hex qiymatlar), 12 asosiy rang shkalasi (50/100/300/500/600/700), holat ranglari
+// EduX ko'rinishi v4 (4.0 = ilova 3.40, veb 2.112 «Ipak» + «Lojuvard» standart; v3 — 3.9, veb 1.41 «Koshin»), docs/design.md «Rang qiymatlari (mobil ilova uchun)»):
+// 10 shablon × yorug'/tungi palitra (aniq hex qiymatlar), 13 asosiy rang shkalasi (50/100/300/500/600/700), holat ranglari
 // (fg/bg + to'liq «solid»), koshin ranglari (feruza, lojuvard, anor, pista, shafran, olxo'ri), semantik tokenlar.
 //
 // G'oya — Registon koshinlari: ish qismi (ro'yxat, forma) oq va sokin, rang ma'noli joyda — bosh sahifadagi koshin
@@ -29,8 +29,9 @@ class Accent {
   Color get from => c600;
 }
 
-/// 12 rang (tartib — veb ACCENTS: standart Feruza birinchi).
+/// 13 rang (tartib — veb ACCENTS: 4.0 dan standart Lojuvard birinchi, veb 2.112).
 const List<Accent> accents = <Accent>[
+  Accent('lojuvard', 'Lojuvard', Color(0xFFF3F5FE), Color(0xFFE6EAFD), Color(0xFFA8B5F7), Color(0xFF5469E6), Color(0xFF2F48D8), Color(0xFF2539B5)),
   Accent('teal', 'Feruza', Color(0xFFEAFBFD), Color(0xFFD2F6FA), Color(0xFF4FDCEB), Color(0xFF00A4B1), Color(0xFF00808B), Color(0xFF006A73)),
   Accent('blue', 'Moviy', Color(0xFFF2F7FF), Color(0xFFE5EEFF), Color(0xFFA7C6FF), Color(0xFF4F8BFF), Color(0xFF256BF7), Color(0xFF1456D8)),
   Accent('indigo', 'Indigo', Color(0xFFF5F6FF), Color(0xFFE9EDFF), Color(0xFFB8C1FF), Color(0xFF797FFF), Color(0xFF635DFD), Color(0xFF5249DE)),
@@ -45,7 +46,7 @@ const List<Accent> accents = <Accent>[
   Accent('slate', 'Grafit', Color(0xFFF6F7F8), Color(0xFFECEEF1), Color(0xFFC0C6D0), Color(0xFF8A919D), Color(0xFF4F5660), Color(0xFF3C434C)),
 ];
 
-/// Kalit bo'yicha rang (noma'lum — Feruza).
+/// Kalit bo'yicha rang (noma'lum — standart Lojuvard).
 Accent accentOf(String? key) => accents.firstWhere((item) => item.key == key, orElse: () => accents.first);
 
 /// Koshin ranglari (veb: --k-*) — shablon, rejim va asosiy rangdan mustaqil: KPI plitkalar, muhr, holat nuqtalari.
@@ -143,6 +144,12 @@ TemplatePalette _p(List<int> v) => TemplatePalette(
 /// Tartib: canvas, surface, surface-2, raised, text-1, text-2, text-3, border, border-strong, sidebar-bg, sidebar-fg,
 /// sidebar-active-bg, sidebar-active-fg, header-bg.
 final Map<String, List<TemplatePalette>> templatePalettes = <String, List<TemplatePalette>>{
+  // 4.0 «Ipak» (veb 2.112, standart): sokin neytral kanvas, oq kartalar soyasiz, oq yon menyu; faol band — asosiy rangning
+  // yumshoq foni (accent-soft) va to'q matni (accent-strong), [AppTheme.apply] hisoblaydi.
+  'ipak': <TemplatePalette>[
+    _p(<int>[0xf5f6f8, 0xffffff, 0xf9fafb, 0xffffff, 0x101828, 0x475467, 0x5d6679, 0xe4e7ec, 0xd0d5dd, 0xffffff, 0x344054, 0xf3f5fe, 0x2539b5, 0xffffff]),
+    _p(<int>[0x0c111d, 0x111c2f, 0x131a29, 0x1a2842, 0xedf2f6, 0xaab5c4, 0x9ba7b8, 0x1f2939, 0x2e3a4f, 0x111c2f, 0xc9d1dc, 0x1c2a52, 0xa8b5f7, 0x111c2f]),
+  ],
   // 3.30 «Naqsh» (veb 2.75): yorug' varaq (canvas), yon menyu — asosiy rang tusidagi qobiq, faol band — oq chip.
   'classic': <TemplatePalette>[
     _p(<int>[0xfafcfd, 0xffffff, 0xf5f8fb, 0xffffff, 0x111c3a, 0x49566d, 0x556378, 0xdde5ec, 0xc8d2dc, 0xe8eef3, 0x33415c, 0xffffff, 0x111c3a, 0xfafcfd]),
@@ -346,7 +353,7 @@ class AppTheme {
   static void apply({required bool dark, required Accent accent, ThemeChoice choice = const ThemeChoice()}) {
     AppColors.dark = dark;
     AppColors.choice = choice;
-    final template = templatePalettes.containsKey(choice.template) ? choice.template : 'classic';
+    final template = templatePalettes.containsKey(choice.template) ? choice.template : 'ipak';
     final palette = templatePalettes[template]![dark ? 1 : 0];
     final teal = accent.key == 'teal';
 
@@ -401,6 +408,9 @@ class AppTheme {
       case 'classic':
         AppColors.navActiveBg = palette.sidebarActiveBg;
         AppColors.navActiveFg = palette.sidebarActiveFg;
+      case 'ipak':
+        AppColors.navActiveBg = AppColors.accentSoft;
+        AppColors.navActiveFg = AppColors.accentStrong;
       default:
         AppColors.navActiveBg = accent.c600;
         AppColors.navActiveFg = Colors.white;

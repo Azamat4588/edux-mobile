@@ -63,14 +63,25 @@ void main() {
       expect(AppColors.canvas, const Color(0xFFF3F7FF));
       AppTheme.apply(dark: true, accent: accentOf('teal'), choice: const ThemeChoice(template: 'night'));
       expect(AppColors.navBg, const Color(0xFF0A1640));
+      // 4.0 Ipak (veb 2.112): neytral kanvas, oq menyu, faol band — accent-soft + accent-strong.
+      AppTheme.apply(dark: false, accent: accentOf('lojuvard'), choice: const ThemeChoice(template: 'ipak'));
+      expect(AppColors.canvas, const Color(0xFFF5F6F8));
+      expect(AppColors.navBg, Colors.white);
+      expect(AppColors.navActiveBg, const Color(0xFFF3F5FE));
+      expect(AppColors.navActiveFg, const Color(0xFF2539B5));
+      expect(AppColors.line, const Color(0xFFE4E7EC));
+      // Noma'lum shablon — standart Ipak.
+      AppTheme.apply(dark: false, accent: accentOf('lojuvard'), choice: const ThemeChoice(template: 'neon'));
+      expect(AppColors.canvas, const Color(0xFFF5F6F8));
     });
 
-    test('12 asosiy rang (Feruza standart) va holat ranglari', () {
-      expect(accents, hasLength(12));
-      expect(accents.first.key, 'teal');
+    test('13 asosiy rang (Lojuvard standart) va holat ranglari', () {
+      expect(accents, hasLength(13));
+      expect(accents.first.key, 'lojuvard');
+      expect(accentOf('lojuvard').c600, const Color(0xFF2F48D8));
       expect(themeOptions['accent']!.toSet(), accents.map((accent) => accent.key).toSet());
       expect(accentOf('teal').c600, const Color(0xFF00808B));
-      expect(accentOf('noma\'lum').key, 'teal');
+      expect(accentOf('noma\'lum').key, 'lojuvard');
       for (final accent in accents) {
         expect(contrastRatio(Colors.white, accent.c600), greaterThanOrEqualTo(4.5), reason: accent.key);
       }
@@ -143,7 +154,7 @@ void main() {
       const base = ThemeChoice();
       final next = base.copyWith(<String, String?>{'template': 'paper', 'accent': 'neon', 'motion': 'off'});
       expect(next.template, 'atlas');
-      expect(next.accent, 'teal');
+      expect(next.accent, 'lojuvard'); // noto'g'ri qiymat — standart saqlanadi
       expect(next.motion, 'off');
       expect(next.key, isNot(base.key));
     });

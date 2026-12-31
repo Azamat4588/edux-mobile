@@ -15,8 +15,9 @@ void main() {
     expect(normalizeThemeValue('font', 'commissioner'), 'commissioner');
   });
 
-  test('9 shablon (veb bilan bir xil kalitlar) va standartlar', () {
-    expect(themeOptions['template'], <String>['classic', 'soft', 'night', 'compact', 'school', 'atlas', 'ocean', 'graphite', 'spring']);
+  test('10 shablon (veb bilan bir xil kalitlar) va standartlar (4.0: Ipak + Lojuvard)', () {
+    expect(themeOptions['template'], <String>['ipak', 'classic', 'soft', 'night', 'compact', 'school', 'atlas', 'ocean', 'graphite', 'spring']);
+    expect(templateLabels['ipak'], 'Ipak');
     expect(templateLabels['classic'], 'Naqsh');
     expect(templateLabels['night'], 'Lojuvard');
     expect(templateLabels['atlas'], 'Atlas');
@@ -25,8 +26,10 @@ void main() {
       expect(templateHints[key], isNotNull, reason: key);
     }
     const choice = ThemeChoice();
-    expect(choice.accent, 'teal');
-    expect(choice.template, 'classic');
+    expect(choice.accent, 'lojuvard');
+    expect(choice.template, 'ipak');
+    expect(themeDefaults['accent'], 'lojuvard');
+    expect(themeDefaults['template'], 'ipak');
     expect(choice.fontFamily, 'Onest');
     expect(choice.titleFamily, 'Commissioner');
   });
