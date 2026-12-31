@@ -150,8 +150,11 @@ List<TodayItem> managerToday(Map<String, dynamic> overview, {Map<String, dynamic
       target: 'crm.payments',
       icon: 'banknote',
       trend: incomes.length > 1 ? incomes : null,
-      delta: monthDeltaPercent(incomes),
-      deltaText: tr("o'tgan oyga"),
+      // Server 2.119: o'tgan oyning shu kunigacha (teng davr) — bo'lmasa oylik qator bo'yicha.
+      delta: month.containsKey('previous_to_date')
+          ? monthDeltaPercent(<num>[asInt(month['previous_to_date']), asInt(month['income'])])
+          : monthDeltaPercent(incomes),
+      deltaText: month.containsKey('previous_to_date') ? tr("o'tgan oyning shu kunigacha") : tr("o'tgan oyga"),
     ));
     // Veb 2.119: maktab moduli bo'lsa, maktab darslari o'z kartasida — bu yerda faqat guruh darslari (ilgari ikki marta);
     // keyingi dars — vaqt bo'yicha.

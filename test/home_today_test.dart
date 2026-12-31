@@ -101,6 +101,18 @@ void main() {
     expect(center.firstWhere((card) => card.key == 'lessons').value, '1');
   });
 
+  test("tushum foizi: o'tgan oyning shu kunigacha (teng davr)", () {
+    final cards = managerToday(
+      <String, dynamic>{'crm': <String, dynamic>{'income_today': 0}},
+      dashboard: <String, dynamic>{
+        'month': <String, dynamic>{'income': 300000, 'previous_to_date': 200000},
+        'series': <dynamic>[<String, dynamic>{'income': 5000000}, <String, dynamic>{'income': 300000}],
+      },
+    );
+    final income = cards.firstWhere((card) => card.key == 'income');
+    expect(income.delta, 50); // 300 000 / 200 000 (oylik qatordan −94% chiqardi)
+  });
+
   test('tezkor harakatlar: ko\'pi bilan 6 ta, asosiysi birinchi', () {
     final all = <String>{'crm', 'take_payments', 'students', 'attendance', 'leads', 'testing', 'scan', 'lms_staff'};
     final actions = quickActions('director', all.contains);
