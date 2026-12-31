@@ -209,11 +209,6 @@ List<TodayItem> managerToday(Map<String, dynamic> overview, {Map<String, dynamic
 int lessonTotal(Map<String, dynamic> overview, List<Map<String, dynamic>> lessons) =>
     overview['crm'] is Map ? lessons.length : asInt(asMap(overview['school'])['lessons_today']);
 
-int _minutes(Object? time) {
-  final parts = asText(time).split(':');
-  return (int.tryParse(parts.first) ?? 0) * 60 + (parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0);
-}
-
 /// Hali tugamagan rejali darslar (vaqt bo'yicha; o'tib ketgan dars «keyingi» bo'lib qolmaydi).
 List<Map<String, dynamic>> upcomingLessons(List<Map<String, dynamic>> lessons, {DateTime? now}) {
   final at = now ?? DateTime.now();
