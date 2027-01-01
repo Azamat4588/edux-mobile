@@ -130,7 +130,7 @@ class _LeadsPageState extends State<LeadsPage> {
                             Text(asText(lead['full_name'], asText(lead['phone'])), style: const TextStyle(fontWeight: FontWeight.w700)),
                             const SizedBox(height: 2),
                             Text(
-                              <String>[asText(lead['phone']), asText(lead['source_name']), date(lead['created_at'])].where((item) => item.isNotEmpty).join(', '),
+                              <String>[phoneText(lead['phone']), asText(lead['source_name']), date(lead['created_at'])].where((item) => item.isNotEmpty).join(', '),
                               style: TextStyle(color: AppColors.muted, fontSize: 13),
                             ),
                           ]),

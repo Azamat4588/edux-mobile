@@ -244,7 +244,7 @@ class StaffHomePage extends StatelessWidget {
                             ListTile(
                               leading: Avatar(asText(leads[i]['name'], asText(leads[i]['full_name'])), size: 36),
                               title: Text(asText(leads[i]['name'], asText(leads[i]['full_name'])), style: const TextStyle(fontWeight: FontWeight.w600)),
-                              subtitle: Text(<String>[asText(leads[i]['phone']), dateTime(leads[i]['created_at'])].where((item) => item.isNotEmpty).join(', ')),
+                              subtitle: Text(<String>[phoneText(leads[i]['phone']), dateTime(leads[i]['created_at'])].where((item) => item.isNotEmpty).join(', ')),
                               trailing: Icon(Icons.chevron_right, color: AppColors.subtle),
                               onTap: () => onOpen('crm.leads'),
                             ),

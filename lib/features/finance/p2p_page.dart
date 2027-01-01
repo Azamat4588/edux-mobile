@@ -318,7 +318,7 @@ class _AttachSheetState extends State<_AttachSheet> {
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(asText(student['full_name'])),
-            subtitle: Text(<String>[asText(student['code']), asText(student['phone'])].where((item) => item.isNotEmpty).join(', ')),
+            subtitle: Text(<String>[asText(student['code']), phoneText(student['phone'])].where((item) => item.isNotEmpty).join(', ')),
             trailing: const Icon(Icons.person_add_alt),
             onTap: () => Navigator.pop(context, <String, Object?>{'student_id': asInt(student['id'])}),
           ),

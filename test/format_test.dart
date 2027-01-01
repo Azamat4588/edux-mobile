@@ -14,4 +14,11 @@ void main() {
     expect(isoDay(DateTime(2026, 3, 7)), '2026-03-07');
     expect(date(DateTime(2026, 10, 16, 12).toIso8601String()), '16.10.2026');
   });
+
+  test('phoneText: O\'zbekiston raqami guruhlanadi, boshqasi o\'zgarmaydi', () {
+    expect(phoneText('+998901234567'), '+998 90 123 45 67');
+    expect(phoneText('998 90 123-45-67'), '+998 90 123 45 67');
+    expect(phoneText('+79161234567'), '+79161234567');
+    expect(phoneText(null), '');
+  });
 }

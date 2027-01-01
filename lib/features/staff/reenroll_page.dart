@@ -319,7 +319,7 @@ class _ClassPageState extends State<_ClassPage> {
                       dense: true,
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.call_outlined),
-                      title: Text(<String>[asText(g['name']), asText(g['phone'])].where((s) => s.isNotEmpty).join(' · ')),
+                      title: Text(<String>[asText(g['name']), phoneText(g['phone'])].where((s) => s.isNotEmpty).join(' · ')),
                       onTap: () => launchUrl(Uri.parse('tel:${asText(g['phone']).replaceAll(RegExp(r'[^+\d]'), '')}')),
                     ),
                 if (widget.editable)

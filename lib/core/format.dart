@@ -62,3 +62,12 @@ String monthName(int month) => tr(_months[(month - 1).clamp(0, 11)]);
 String dayTitle(DateTime day) => '${weekdayName(day.weekday)}, ${day.day} ${monthName(day.month)}';
 
 String percent(num? value) => value == null ? '—' : '${number(value)}%';
+
+/// O'zbekiston raqami o'qiladigan ko'rinishda (veb 2.124 `phone()`): "+998901234567" → "+998 90 123 45 67".
+/// Boshqa format (xorijiy, qisqa) o'zgarishsiz qaytadi.
+String phoneText(Object? value) {
+  final raw = value == null ? '' : value.toString();
+  final digits = raw.replaceAll(RegExp(r'\D'), '');
+  final m = RegExp(r'^998(\d{2})(\d{3})(\d{2})(\d{2})$').firstMatch(digits);
+  return m == null ? raw : '+998 ${m[1]} ${m[2]} ${m[3]} ${m[4]}';
+}
