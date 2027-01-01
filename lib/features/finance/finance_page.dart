@@ -35,13 +35,16 @@ class _FinancePageState extends State<FinancePage> {
 
   @override
   Widget build(BuildContext context) {
+    // 3.52 (veb 2.139): «Hisobot» — «Moliyaviy hisobot» ruxsati bilan (administrator va kassirda odatda yo'q, server 403 beradi).
+    final reports = AppScope.of(context).allows('reports.finance');
+    final length = reports ? 3 : 2;
     return DefaultTabController(
-      length: 3,
-      initialIndex: widget.initialTab.clamp(0, 2),
+      length: length,
+      initialIndex: widget.initialTab.clamp(0, length - 1),
       child: Scaffold(
         appBar: pageBar(context,
           title: Text(tr('Moliya')),
-          bottom: TabBar(tabs: <Widget>[Tab(text: tr('Bugun')), Tab(text: tr('Qarzdorlar')), Tab(text: tr('Hisobot'))]),
+          bottom: TabBar(tabs: <Widget>[Tab(text: tr('Bugun')), Tab(text: tr('Qarzdorlar')), if (reports) Tab(text: tr('Hisobot'))]),
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: _acceptPayment,
@@ -51,7 +54,7 @@ class _FinancePageState extends State<FinancePage> {
         body: TabBarView(children: <Widget>[
           _TodayTab(viewKey: _todayView, repository: _repository),
           _DebtorsTab(repository: _repository, onPaid: () => _todayView.currentState?.reload()),
-          _ReportsTab(repository: _repository),
+          if (reports) _ReportsTab(repository: _repository),
         ]),
       ),
     );
