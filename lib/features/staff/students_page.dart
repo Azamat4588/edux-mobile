@@ -399,6 +399,13 @@ class _Card extends StatelessWidget {
     final attempts = data['attempts'] != null ? asList(data['attempts'], 'attempts') : asList(asMap(asMap(data['insights'])['testing'])['attempts'], 'attempts');
     final payments = asList(data['payments'], 'payments');
     final phone = asText(student['phone']);
+    // Server 2.126: ota-ona profildan, profil bo'sh bo'lsa kabinetga ulangan hisobdan (guardian_accounts).
+    final profile = asMap(data['profile']);
+    final guardians = asList(data['guardian_accounts'], 'guardian_accounts');
+    final parentName = asText(profile['parent_name']).isNotEmpty || asText(profile['parent_phone']).isNotEmpty
+        ? asText(profile['parent_name'])
+        : (guardians.isEmpty ? '' : asText(guardians.first['name']));
+    final parentPhone = asText(profile['parent_phone']).isNotEmpty ? asText(profile['parent_phone']) : (guardians.isEmpty ? '' : asText(guardians.first['phone']));
     final hasBalance = data['balance'] != null;
     final balance = asInt(data['balance']);
     return ListView(
@@ -429,6 +436,26 @@ class _Card extends StatelessWidget {
               ),
           ]),
         ),
+        if (parentName.isNotEmpty || parentPhone.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 12),
+          AppCard(
+            child: Row(children: <Widget>[
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                  Text(tr('Ota-ona'), style: TextStyle(color: AppColors.muted, fontSize: 13)),
+                  if (parentName.isNotEmpty) Text(parentName, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  if (parentPhone.isNotEmpty) Text(phoneText(parentPhone), style: TextStyle(color: AppColors.muted)),
+                ]),
+              ),
+              if (parentPhone.isNotEmpty)
+                IconButton.filledTonal(
+                  tooltip: tr('Ota-onaga qo\'ng\'iroq'),
+                  icon: const Icon(Icons.call),
+                  onPressed: () => launchUrl(Uri.parse('tel:${parentPhone.replaceAll(RegExp(r'[^+\d]'), '')}')),
+                ),
+            ]),
+          ),
+        ],
         if (hasBalance) ...<Widget>[
           const SizedBox(height: 12),
           StatGrid(children: <Widget>[

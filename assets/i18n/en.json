@@ -4845,5 +4845,6 @@
 "{0} ta smena ochiq": "{0} shifts open",
 "Smena ochilmagan": "No open shift",
 "{0} kuni bu guruhning jadvalida dars yo'q. Qo'shimcha dars bo'lgan bo'lsa, davomatni shu kunga yozavering.": "{0} is not a lesson day for this group. If there was an extra lesson, record attendance for this day anyway.",
-"Oxirgi dars kuni: {0}": "Last lesson day: {0}"
+"Oxirgi dars kuni: {0}": "Last lesson day: {0}",
+"Ota-onaga qo'ng'iroq": "Call parent"
 }
