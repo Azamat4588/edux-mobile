@@ -354,8 +354,11 @@ List<TodayItem> studentToday(Map<String, dynamic> insights, {bool guardian = fal
     final debt = balance < 0;
     cards.add(TodayItem(
       key: 'balance',
-      value: money(balance.abs()),
-      text: debt ? tr("to'lash kerak") : (balance > 0 ? tr("oldindan to'langan") : tr("Qarz yo'q")),
+      // 3.51 (veb 2.131): balans 0 — «0 so'm» o'rniga holat; eski server (has_charges yo'q) — «Hammasi to'langan».
+      value: balance != 0 ? money(balance.abs()) : (crm['has_charges'] == false ? '—' : '✓'),
+      text: debt
+          ? tr("to'lash kerak")
+          : (balance > 0 ? tr("oldindan to'langan") : (crm['has_charges'] == false ? tr("Hisob-kitob hali yo'q") : tr("Hammasi to'langan"))),
       hint: debt ? tr("Onlayn to'lash mumkin") : '',
       tone: debt ? TodayTone.danger : TodayTone.success,
       target: guardian ? 'child.payments' : 'pay',

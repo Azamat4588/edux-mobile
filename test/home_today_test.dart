@@ -53,6 +53,10 @@ void main() {
     final guardian = studentToday(<String, dynamic>{'crm': <String, dynamic>{'balance': 0, 'attendance_30d': <String, dynamic>{'absent': 0}}}, guardian: true);
     expect(guardian.map((card) => card.key).toList(), <String>['balance', 'attendance']);
     expect(guardian.first.target, 'child.payments');
+    // 3.51: balans 0 — holat matni (has_charges bo'lmasa eski server: «Hammasi to'langan»).
+    expect(guardian.first.text, "Hammasi to'langan");
+    final fresh = studentToday(<String, dynamic>{'crm': <String, dynamic>{'balance': 0, 'has_charges': false}});
+    expect(<String>[fresh.first.value, fresh.first.text], <String>['—', "Hisob-kitob hali yo'q"]);
     // Server 2.117: maktabda qoldirilgan darslar ham sanaladi, sababli alohida yoziladi.
     final mixed = studentToday(<String, dynamic>{
       'crm': <String, dynamic>{'balance': 0, 'attendance_30d': <String, dynamic>{'absent': 0, 'excused': 0}},
