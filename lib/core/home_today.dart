@@ -360,7 +360,7 @@ List<TodayItem> studentToday(Map<String, dynamic> insights, {bool guardian = fal
           ? tr("to'lash kerak")
           : (balance > 0 ? tr("oldindan to'langan") : (crm['has_charges'] == false ? tr("Hisob-kitob hali yo'q") : tr("Hammasi to'langan"))),
       hint: debt ? tr("Onlayn to'lash mumkin") : '',
-      tone: debt ? TodayTone.danger : TodayTone.success,
+      tone: debt ? TodayTone.danger : (balance == 0 && crm['has_charges'] == false ? TodayTone.none : TodayTone.success),
       target: guardian ? 'child.payments' : 'pay',
       icon: 'wallet',
     ));
