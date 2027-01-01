@@ -24,6 +24,9 @@ class MyPaymentsPage extends StatelessWidget {
     return description.isNotEmpty ? description : tr("O'qish to'lovi");
   }
 
+  /// Balans 0: hisob-kitob bo'lsa «Hammasi to'langan», bo'lmasa «Hisob-kitob hali yo'q».
+  static String zeroBalanceText(bool hasCharges) => hasCharges ? tr("Hammasi to'langan") : tr("Hisob-kitob hali yo'q");
+
   @override
   Widget build(BuildContext context) {
     final session = AppScope.of(context);
@@ -43,9 +46,14 @@ class MyPaymentsPage extends StatelessWidget {
             children: <Widget>[
               AppCard(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                  Text(debt ? tr("To'lash kerak") : (balance > 0 ? tr("Oldindan to'langan") : tr("Qarz yo'q")), style: TextStyle(color: AppColors.muted)),
+                  Text(debt ? tr("To'lash kerak") : (balance > 0 ? tr("Oldindan to'langan") : tr('Holat')), style: TextStyle(color: AppColors.muted)),
                   const SizedBox(height: 4),
-                  Text(money(balance.abs()), style: AppTheme.title(size: 26, color: debt ? AppColors.danger : AppColors.success)),
+                  // 3.49: balans 0 — «0 so'm» o'rniga holat (veb PaymentsPanel bilan bir xil).
+                  if (balance == 0)
+                    Text(zeroBalanceText(charges.isNotEmpty),
+                        style: AppTheme.title(size: 20, color: charges.isNotEmpty ? AppColors.success : AppColors.muted))
+                  else
+                    Text(money(balance.abs()), style: AppTheme.title(size: 26, color: debt ? AppColors.danger : AppColors.success)),
                   if (!session.readOnly) ...<Widget>[
                     const SizedBox(height: 12),
                     FilledButton.icon(
