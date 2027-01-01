@@ -59,7 +59,7 @@ class PushService {
 
   static final PushService instance = PushService._();
 
-  static const String appVersion = '3.49.0';
+  static const String appVersion = '3.50.0';
 
   bool _ready = false;
   bool _initTried = false;

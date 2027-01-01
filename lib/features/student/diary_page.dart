@@ -67,6 +67,10 @@ class _DiaryPageState extends State<DiaryPage> {
   }
 }
 
+/// Hafta to'liq choraklar tashqarisida va yozilgan dars yo'q.
+bool isHolidayWeek(List<Map<String, dynamic>> days) =>
+    days.isNotEmpty && days.every((day) => day['in_term'] == false && asList(day['items'], 'items').isEmpty);
+
 /// Haftalik kundalik (sahifa tanasi): o'quvchi o'zi uchun (studentId: null) yoki ota-ona farzandi uchun.
 class DiaryWeekView extends StatefulWidget {
   const DiaryWeekView({super.key, this.studentId});
@@ -122,6 +126,21 @@ class _DiaryWeekViewState extends State<DiaryWeekView> {
               IconButton(onPressed: () => _go(data['next']?.toString()), icon: const Icon(Icons.chevron_right)),
             ]),
             if (days.isEmpty) EmptyState(text: tr('Dars yo\'q')),
+            // 3.50 (veb 2.130): hafta to'liq ta'til — oltita bir xil karta o'rniga bitta xabar va keyingi chorakka o'tish.
+            if (isHolidayWeek(days)) ...<Widget>[
+              EmptyState(text: tr("Bu hafta ta'til, dars va uy vazifasi yo'q.")),
+              if (asText(data['next_term_start']).isNotEmpty) ...<Widget>[
+                Text(tr("O'qish {0} dan boshlanadi.", <Object?>[date(data['next_term_start'])]),
+                    textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
+                const SizedBox(height: 10),
+                Center(
+                  child: OutlinedButton(
+                    onPressed: () => _go(asText(data['next_term_start'])),
+                    child: Text(tr("Birinchi o'quv haftasi")),
+                  ),
+                ),
+              ],
+            ] else
             for (final day in days) ...<Widget>[
               const SizedBox(height: 10),
               _DayCard(day: day, isToday: asText(day['date']) == today),

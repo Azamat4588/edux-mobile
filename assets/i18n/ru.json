@@ -4847,5 +4847,8 @@
 "{0} kuni bu guruhning jadvalida dars yo'q. Qo'shimcha dars bo'lgan bo'lsa, davomatni shu kunga yozavering.": "{0} у этой группы нет урока по расписанию. Если было дополнительное занятие, отмечайте посещаемость на этот день.",
 "Oxirgi dars kuni: {0}": "Последний урок: {0}",
 "Ota-onaga qo'ng'iroq": "Позвонить родителю",
-"Hisob-kitob hali yo'q": "Начислений пока нет"
+"Hisob-kitob hali yo'q": "Начислений пока нет",
+"Bu hafta ta'til, dars va uy vazifasi yo'q.": "На этой неделе каникулы, уроков и домашних заданий нет.",
+"O'qish {0} dan boshlanadi.": "Учёба начинается {0}.",
+"Birinchi o'quv haftasi": "Первая учебная неделя"
 }

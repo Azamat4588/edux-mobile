@@ -4847,5 +4847,8 @@
 "{0} kuni bu guruhning jadvalida dars yo'q. Qo'shimcha dars bo'lgan bo'lsa, davomatni shu kunga yozavering.": "{0} is not a lesson day for this group. If there was an extra lesson, record attendance for this day anyway.",
 "Oxirgi dars kuni: {0}": "Last lesson day: {0}",
 "Ota-onaga qo'ng'iroq": "Call parent",
-"Hisob-kitob hali yo'q": "No charges yet"
+"Hisob-kitob hali yo'q": "No charges yet",
+"Bu hafta ta'til, dars va uy vazifasi yo'q.": "This week is a holiday: no lessons or homework.",
+"O'qish {0} dan boshlanadi.": "Classes start on {0}.",
+"Birinchi o'quv haftasi": "First school week"
 }
