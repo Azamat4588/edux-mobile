@@ -125,6 +125,9 @@ class AttendanceSheetPage extends StatefulWidget {
 
 class _AttendanceSheetPageState extends State<AttendanceSheetPage> {
   DateTime _day = DateTime.now();
+  // Server 2.122: tanlangan kun guruh jadvalida bo'lmasa (scheduled: false) — ogohlantirish va oxirgi dars kuni.
+  bool _offSchedule = false;
+  DateTime? _previousLesson;
   bool _loading = true;
   bool _saving = false;
   bool _dirty = false;
@@ -186,6 +189,8 @@ class _AttendanceSheetPageState extends State<AttendanceSheetPage> {
           ..addEntries(students.map((s) => MapEntry<int, String?>(asInt(s['id']), s['status']?.toString())));
         _topic.text = asText(asMap(sheet['lesson'])['topic']);
         _lesson = sheet['lesson'] is Map ? asMap(sheet['lesson']) : null;
+        _offSchedule = sheet['scheduled'] == false && _lesson == null;
+        _previousLesson = parseDate(sheet['previous_lesson_date']);
         _templates = asRawList(sheet['report_templates']).map((item) => '$item').toList();
         _loading = false;
         _dirty = false;
@@ -381,6 +386,30 @@ class _AttendanceSheetPageState extends State<AttendanceSheetPage> {
                 : ListView(
                     padding: readable(context, const EdgeInsets.fromLTRB(16, 12, 16, 100)),
                     children: <Widget>[
+                      if (_offSchedule) ...<Widget>[
+                        ToneBox(
+                          color: AppColors.toneWarning,
+                          background: AppColors.warningBg,
+                          padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                            Text(
+                              tr("{0} kuni bu guruhning jadvalida dars yo'q. Qo'shimcha dars bo'lgan bo'lsa, davomatni shu kunga yozavering.", <Object?>[date(_day.toIso8601String())]),
+                              style: TextStyle(fontSize: 13, color: AppColors.ink),
+                            ),
+                            if (_previousLesson != null)
+                              TextButton(
+                                onPressed: () async {
+                                  if (_dirty && !await confirm(context, tr('Saqlanmagan davomat belgilari bor. Ular saqlanmasdan tashlab yuborilsinmi?'))) return;
+                                  if (!mounted) return;
+                                  setState(() => _day = _previousLesson!);
+                                  await _load();
+                                },
+                                child: Text(tr('Oxirgi dars kuni: {0}', <Object?>[date(_previousLesson!.toIso8601String())])),
+                              ),
+                          ]),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
                       TextField(controller: _topic, decoration: InputDecoration(labelText: tr('Mavzu (ixtiyoriy)')), onChanged: (_) => _dirty = true),
                       const SizedBox(height: 12),
                       _MarkSummary(status: _status, total: _students.length, onAll: () => _setAll('present')),

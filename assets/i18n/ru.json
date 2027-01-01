@@ -4843,5 +4843,7 @@
 "{0} ta o'tkazma tasdiqlashni kutmoqda": "{0} перевод(а) ждут подтверждения",
 "Smena ochiq: {0}": "Смена открыта: {0}",
 "{0} ta smena ochiq": "Открыто смен: {0}",
-"Smena ochilmagan": "Смена не открыта"
+"Smena ochilmagan": "Смена не открыта",
+"{0} kuni bu guruhning jadvalida dars yo'q. Qo'shimcha dars bo'lgan bo'lsa, davomatni shu kunga yozavering.": "{0} у этой группы нет урока по расписанию. Если было дополнительное занятие, отмечайте посещаемость на этот день.",
+"Oxirgi dars kuni: {0}": "Последний урок: {0}"
 }

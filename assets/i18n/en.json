@@ -4843,5 +4843,7 @@
 "{0} ta o'tkazma tasdiqlashni kutmoqda": "{0} transfers awaiting confirmation",
 "Smena ochiq: {0}": "Shift open: {0}",
 "{0} ta smena ochiq": "{0} shifts open",
-"Smena ochilmagan": "No open shift"
+"Smena ochilmagan": "No open shift",
+"{0} kuni bu guruhning jadvalida dars yo'q. Qo'shimcha dars bo'lgan bo'lsa, davomatni shu kunga yozavering.": "{0} is not a lesson day for this group. If there was an extra lesson, record attendance for this day anyway.",
+"Oxirgi dars kuni: {0}": "Last lesson day: {0}"
 }
