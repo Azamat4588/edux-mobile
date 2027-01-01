@@ -36,8 +36,9 @@ class StaffHomePage extends StatelessWidget {
         final results = await Future.wait<dynamic>(<Future<dynamic>>[
           api.get('crm/payments', query: <String, Object?>{'from': _today, 'to': _today, 'state': 'active'}),
           api.get('crm/debtors'),
+          soft(api.get('crm/cash')),
         ]);
-        return <String, dynamic>{'payments': asMap(results[0]), 'debtors': asMap(results[1])};
+        return <String, dynamic>{'payments': asMap(results[0]), 'debtors': asMap(results[1]), 'cash': asMap(results[2])};
       case 'marketer':
         if (!crm) return <String, dynamic>{};
         return <String, dynamic>{'leads': asMap(await api.get('crm/leads', query: <String, Object?>{'status': 'new', 'archived': 0}))};
@@ -113,7 +114,7 @@ class StaffHomePage extends StatelessWidget {
           var attention = <AttentionItem>[];
           switch (session.role) {
             case 'cashier':
-              cards = data.isEmpty ? <TodayItem>[] : cashierToday(asMap(data['payments']), asMap(data['debtors']));
+              cards = data.isEmpty ? <TodayItem>[] : cashierToday(asMap(data['payments']), asMap(data['debtors']), cash: asMap(data['cash']));
               facts = data.isEmpty ? <HeroFact>[] : cashierFacts(asMap(data['payments']), asMap(data['debtors']));
             case 'marketer':
               cards = data.isEmpty ? <TodayItem>[] : marketerToday(asMap(asMap(data['leads'])['counts']));

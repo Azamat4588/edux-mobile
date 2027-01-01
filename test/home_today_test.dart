@@ -1,5 +1,7 @@
 import 'package:edux/core/design.dart';
+import 'package:edux/core/format.dart';
 import 'package:edux/core/home_today.dart';
+import 'package:edux/core/i18n.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -122,5 +124,26 @@ void main() {
     final student = quickActions('student', <String>{'testing', 'crm'}.contains, debt: true);
     expect(student.map((item) => item.key).toList(), <String>['my', 'pay']);
     expect(student.last.primary, isTrue);
+  });
+
+  test('notPassedLessons: bugun tugagan dars chiqarib tashlanadi, ertangi qoladi', () {
+    final lessons = <Map<String, dynamic>>[
+      <String, dynamic>{'date': '2027-01-01', 'start': '09:00', 'end': '10:30', 'group': 'A'},
+      <String, dynamic>{'date': '2027-01-01', 'start': '15:00', 'end': '16:30', 'group': 'B'},
+      <String, dynamic>{'date': '2027-01-04', 'start': '09:00', 'end': '10:30', 'group': 'A'},
+    ];
+    final left = notPassedLessons(lessons, now: DateTime(2027, 1, 1, 12, 40));
+    expect(left.map((l) => l['group']).toList(), <String>['B', 'A']);
+    expect(notPassedLessons(lessons, now: DateTime(2027, 1, 1, 17)).length, 1);
+    expect(studentToday(<String, dynamic>{}, upcoming: left).any((c) => c.key == 'next' && c.value == '15:00'), isTrue);
+  });
+
+  test('cashierToday: kassa qoldig\'i va smena (veb 2.120)', () {
+    final cards = cashierToday(<String, dynamic>{'summary': <String, dynamic>{'amount': 0, 'count': 0}}, <String, dynamic>{'count': 0},
+        cash: <String, dynamic>{'accounts': <Object?>[<String, dynamic>{'name': 'Naqd', 'balance': 5000000, 'open_shift': <String, dynamic>{'id': 1}}, <String, dynamic>{'name': 'Karta', 'balance': 3663000}], 'pending': <Object?>[]});
+    final cash = cards.firstWhere((c) => c.key == 'cash');
+    expect(cash.value, money(8663000));
+    expect(cash.hint, tr('Smena ochiq: {0}', <Object?>['Naqd']));
+    expect(cashierToday(<String, dynamic>{}, <String, dynamic>{}).any((c) => c.key == 'cash'), isFalse);
   });
 }

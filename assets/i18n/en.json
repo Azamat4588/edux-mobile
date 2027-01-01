@@ -4838,5 +4838,10 @@
 "ta dars bugun o'tdi": "lessons done today",
 "Keyingisi: {0}, {1}": "Next: {0}, {1}",
 "ta guruh darsi bugun": "group lessons today",
-"o'tgan oyning shu kunigacha": "vs same day last month"
+"o'tgan oyning shu kunigacha": "vs same day last month",
+"kassalarda hozir": "in cash desks now",
+"{0} ta o'tkazma tasdiqlashni kutmoqda": "{0} transfers awaiting confirmation",
+"Smena ochiq: {0}": "Shift open: {0}",
+"{0} ta smena ochiq": "{0} shifts open",
+"Smena ochilmagan": "No open shift"
 }

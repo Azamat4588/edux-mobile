@@ -54,7 +54,7 @@ class StudentHomePage extends StatelessWidget {
           // 3.4 (veb 1.35 StudentToday): «Bugun» kartalari va tezkor harakatlar — birinchi.
           final insights = asMap(data['insights']);
           final crm = asMap(data['crm']);
-          final upcoming = asList(crm['upcoming'], 'upcoming');
+          final upcoming = notPassedLessons(asList(crm['upcoming'], 'upcoming'));
           final cards = session.isGuest ? <TodayItem>[] : studentToday(insights, upcoming: upcoming);
           final balance = asInt(crm['balance'] ?? asMap(insights['crm'])['balance']);
           final all = session.isGuest || onOpen == null
@@ -140,7 +140,7 @@ class StudentOverviewBody extends StatelessWidget {
     final school = asMap(insights['school']);
     final lmsData = asMap(insights['lms']);
     final crmInsights = asMap(insights['crm']);
-    final upcoming = asList(crm['upcoming'], 'upcoming');
+    final upcoming = notPassedLessons(asList(crm['upcoming'], 'upcoming'));
     final hasBalance = crm['balance'] != null || crmInsights['balance'] != null;
     final balance = asInt(crm['balance'] ?? crmInsights['balance']);
     final attempts = asList(testing['attempts'], 'attempts');

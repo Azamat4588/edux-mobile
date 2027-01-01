@@ -225,6 +225,17 @@ List<Map<String, dynamic>> upcomingLessons(List<Map<String, dynamic>> lessons, {
   return lessons.where((lesson) => lesson['status'] == 'planned' && _minutes(lesson['end']) > current).toList();
 }
 
+/// O'quvchining yaqin darslari (crm/me `upcoming`): bugun tugagan dars «keyingi» bo'lib qolmaydi (veb 2.120).
+List<Map<String, dynamic>> notPassedLessons(List<Map<String, dynamic>> lessons, {DateTime? now}) {
+  final at = now ?? DateTime.now();
+  final today = '${at.year}-${at.month.toString().padLeft(2, '0')}-${at.day.toString().padLeft(2, '0')}';
+  final current = at.hour * 60 + at.minute;
+  return lessons.where((lesson) {
+    final time = asText(lesson['end']).isNotEmpty ? lesson['end'] : lesson['start'];
+    return asText(lesson['date']) != today || asText(time).isEmpty || _minutes(time) > current;
+  }).toList();
+}
+
 List<TodayItem> teacherToday(Map<String, dynamic> overview, {List<Map<String, dynamic>> lessons = const <Map<String, dynamic>>[], DateTime? now}) {
   final cards = <TodayItem>[];
   final crm = asMap(overview['crm']);
@@ -273,7 +284,8 @@ List<TodayItem> teacherToday(Map<String, dynamic> overview, {List<Map<String, dy
 }
 
 /// Kassir (veb: CashierHome.vue): `payments` — crm/payments?from=bugun&to=bugun, `debtors` — crm/debtors.
-List<TodayItem> cashierToday(Map<String, dynamic> payments, Map<String, dynamic> debtors) {
+/// [cash] — crm/cash javobi (ixtiyoriy, veb 2.120): kassalardagi jami qoldiq va smena holati.
+List<TodayItem> cashierToday(Map<String, dynamic> payments, Map<String, dynamic> debtors, {Map<String, dynamic> cash = const <String, dynamic>{}}) {
   final summary = asMap(payments['summary']);
   final count = asInt(summary['count']);
   final debtorCount = asInt(debtors['count']);
@@ -295,6 +307,29 @@ List<TodayItem> cashierToday(Map<String, dynamic> payments, Map<String, dynamic>
       tone: debtorCount > 0 ? TodayTone.danger : TodayTone.success,
       target: 'crm.debtors',
       icon: 'warning',
+    ),
+    ...cashCard(cash),
+  ];
+}
+
+List<TodayItem> cashCard(Map<String, dynamic> cash) {
+  final accounts = asList(cash['accounts'], 'accounts');
+  if (accounts.isEmpty) return const <TodayItem>[];
+  final open = accounts.where((account) => account['open_shift'] is Map).toList();
+  final incoming = asList(cash['pending'], 'pending').where((transfer) => transfer['incoming'] == true).length;
+  final total = accounts.fold<int>(0, (sum, account) => sum + asInt(account['balance']));
+  final hint = incoming > 0
+      ? tr("{0} ta o'tkazma tasdiqlashni kutmoqda", <Object?>[incoming])
+      : (open.length == 1 ? tr('Smena ochiq: {0}', <Object?>[asText(open.first['name'])]) : (open.isNotEmpty ? tr('{0} ta smena ochiq', <Object?>[open.length]) : tr('Smena ochilmagan')));
+  return <TodayItem>[
+    TodayItem(
+      key: 'cash',
+      value: money(total),
+      text: tr('kassalarda hozir'),
+      hint: hint,
+      tone: incoming > 0 || accounts.any((account) => account['over_limit'] == true) ? TodayTone.warning : TodayTone.none,
+      target: 'crm.payments',
+      icon: 'wallet',
     ),
   ];
 }

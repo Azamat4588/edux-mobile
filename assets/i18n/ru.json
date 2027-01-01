@@ -4838,5 +4838,10 @@
 "ta dars bugun o'tdi": "уроков сегодня прошло",
 "Keyingisi: {0}, {1}": "Следующий: {0}, {1}",
 "ta guruh darsi bugun": "групповых занятий сегодня",
-"o'tgan oyning shu kunigacha": "к тому же дню прошлого месяца"
+"o'tgan oyning shu kunigacha": "к тому же дню прошлого месяца",
+"kassalarda hozir": "сейчас в кассах",
+"{0} ta o'tkazma tasdiqlashni kutmoqda": "{0} перевод(а) ждут подтверждения",
+"Smena ochiq: {0}": "Смена открыта: {0}",
+"{0} ta smena ochiq": "Открыто смен: {0}",
+"Smena ochilmagan": "Смена не открыта"
 }
