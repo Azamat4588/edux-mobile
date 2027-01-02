@@ -20,29 +20,23 @@ Havolalar:
 - Hisobni o'chirish (veb): https://eduxapp.uz/hisobni-ochirish (ilovada: Profil → Hisobni o'chirish)
 - Sayt: https://eduxapp.uz, yordam: https://eduxapp.uz/yordam
 
-## 1. Imzo kaliti (bir marta, o'z kompyuteringizda)
+## 1–2. Imzo kaliti va GitHub secrets (bir marta, o'z kompyuteringizda)
 
-Kalit va parollar faqat sizda turadi. Ularni chatga yoki repoga yozmang.
+Kalit va parol faqat sizda turadi: ularni chatga yozmang va repoga qo'shmang (`.gitignore` `*.jks` ni to'sadi).
 
 ```
-keytool -genkey -v -keystore edux-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias edux
-base64 -w0 edux-upload.jks > edux-upload.jks.b64
+bash tool/make_upload_key.sh
 ```
 
-`keytool` Java bilan keladi (Android Studio ichida ham bor). macOS'da `base64 -i edux-upload.jks -o edux-upload.jks.b64`.
-`edux-upload.jks` faylini va parolni xavfsiz joyda saqlang: yo'qolsa, yangilanishni yuklash uchun Play Console'dan kalitni almashtirishni so'rashga to'g'ri keladi.
+Skript parolni so'raydi (ekranda ko'rinmaydi), `~/edux-play-key/edux-upload.jks` ni yaratadi va `gh` (GitHub CLI) kirgan bo'lsa,
+`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` secrets'ni o'zi qo'yadi.
+`gh` bo'lmasa, qaysi qiymatni qayerga qo'yishni ko'rsatadi. Kerak: Java 17+ (`keytool`), ixtiyoriy `gh` (`gh auth login`).
+Push uchun `GOOGLE_SERVICES_JSON` (Firebase `google-services.json` matni) alohida qo'yiladi; bo'lmasa ilova push'siz yig'iladi.
 
-## 2. GitHub secrets (edux-mobile → Settings → Secrets and variables → Actions)
+Kalit faylini va parolni ikki joyda saqlang. Yo'qolsa, Play Console'dan upload key'ni almashtirishni so'rash kerak bo'ladi
+(Play App Signing yoqilgan bo'lsa, ilovaning o'z kaliti Google'da qoladi).
 
-| Nomi | Qiymati |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | `edux-upload.jks.b64` fayl matni |
-| `ANDROID_KEYSTORE_PASSWORD` | kalit ombori paroli |
-| `ANDROID_KEY_ALIAS` | `edux` |
-| `ANDROID_KEY_PASSWORD` | kalit paroli (odatda ombor paroli bilan bir xil) |
-| `GOOGLE_SERVICES_JSON` | Firebase `google-services.json` matni (push uchun; bo'lmasa ilova push'siz yig'iladi) |
-
-Shundan keyin main'ga har push'da Build imzolangan `edux-<versiya>-<raqam>.aab` faylini chiqaradi va uni `latest` reliziga qo'shadi
+Shundan keyin main'ga har push'da Build imzolangan `edux-<versiya>-<raqam>.aab` faylini chiqaradi va `latest` reliziga qo'shadi
 (Actions → Build → Artifacts yoki Releases → latest). versionCode — Build raqami, har safar o'sadi.
 
 ## 3. Play Console

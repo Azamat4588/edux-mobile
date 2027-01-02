@@ -19,3 +19,9 @@ android/app/upload.jks
 /ios/
 .metadata
 pubspec.lock.bak
+
+# Imzo kalitlari repoga qo'shilmaydi.
+*.jks
+*.jks.b64
+*.keystore
+key.properties
