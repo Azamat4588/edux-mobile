@@ -1,3 +1,3 @@
 # EduX mobil skrinshotlari
 
-Manba: 571b51457578abb1f0a8125744216e7158e12916 (2026-11-11T18:22Z)
+Manba: c548eea859ab2310f478bad4a79b2c60cbb2bcd3 (2027-01-02T08:06Z)
