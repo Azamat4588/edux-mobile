@@ -1,0 +1,9 @@
+<uz-UZ>
+EduX mobil ilovasining Google Play'dagi birinchi nusxasi: davomat, to'lovlar, baholar, testlar, ota-ona kabineti va xabarlar.
+</uz-UZ>
+<ru-RU>
+Первая версия EduX в Google Play: посещаемость, оплаты, оценки, тесты, кабинет родителя и сообщения.
+</ru-RU>
+<en-US>
+First EduX release on Google Play: attendance, payments, marks, tests, parent portal and messages.
+</en-US>

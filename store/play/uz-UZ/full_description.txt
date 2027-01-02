@@ -1,0 +1,31 @@
+EduX — o'quv markazlari, xususiy maktablar va repetitorlar uchun tizimning mobil ilovasi. Direktor, administrator, o'qituvchi, kassir, o'quvchi va ota-ona bir ilovadan kiradi, har biri o'z roliga mos bo'limlarni ko'radi.
+
+Ilova eduxapp.uz tizimining hisobi bilan ishlaydi. Markazingiz EduX'dan foydalanmasa, avval saytda ro'yxatdan o'ting: 50 o'quvchigacha bepul.
+
+Direktor va administrator uchun
+• Bugungi holat: kelganlar, to'lovlar, qarzdorlar va yangi arizalar bosh sahifada
+• O'quvchilar, guruhlar, dars jadvali va xodimlar
+• Lidlar: ariza tushganda bildirishnoma, qo'ng'iroq va izoh lid kartasida
+• Kassa, to'lovlar va qarzdorlar ro'yxati, oylik hisobotlar
+
+O'qituvchi uchun
+• Davomatni darsning o'zida belgilash
+• Jurnal, baholar va uy vazifalari
+• Javob varaqasini telefon kamerasi bilan tekshirish
+
+Kirish nazorati
+• QR karta yoki yuz orqali kelib-ketishni qayd etish
+• Planshetni kirishdagi kiosk rejimiga o'tkazish
+
+O'quvchi uchun
+• Dars jadvali, baholar, uy vazifalari va testlar
+• O'quv o'yinlari, XP va coin
+
+Ota-ona uchun
+• Farzand darsga kelgani va ketgani haqida xabar
+• Baholar, davomat, to'lovlar va qarz
+• O'qituvchi va markaz bilan yozishma
+
+Internet uzilsa, oxirgi ochilgan ma'lumotlar ilovada ko'rinib turadi. Ilova o'zbek (lotin va kirill), rus va ingliz tillarida ishlaydi, yorug' va tungi ko'rinish bor.
+
+Savollar bo'lsa: eduxapp.uz/yordam

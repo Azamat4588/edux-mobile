@@ -1,0 +1,31 @@
+EduX is the mobile app of a management system for learning centers, private schools and tutors. Directors, administrators, teachers, cashiers, students and parents sign in to the same app, and each sees the sections for their role.
+
+The app works with an eduxapp.uz account. If your center does not use EduX yet, sign up on the website: free for up to 50 students.
+
+For directors and administrators
+• Today on the home screen: arrivals, payments, debtors and new requests
+• Students, groups, timetable and staff
+• Leads: a notification for each new request, with calls and notes on the lead card
+• Cash desk, payments, debtor list and monthly reports
+
+For teachers
+• Mark attendance during the lesson
+• Gradebook, marks and homework
+• Check answer sheets with the phone camera
+
+Access control
+• Check-in and check-out by QR card or by face
+• Kiosk mode for a tablet at the entrance
+
+For students
+• Timetable, marks, homework and tests
+• Learning games, XP and coins
+
+For parents
+• A notification when your child arrives and leaves
+• Marks, attendance, payments and balance
+• Messages with the teacher and the center
+
+If the connection drops, the data you opened last stays visible. The app is available in Uzbek (Latin and Cyrillic), Russian and English, with light and dark themes.
+
+Questions: eduxapp.uz/yordam
